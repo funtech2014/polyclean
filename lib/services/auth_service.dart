@@ -72,7 +72,10 @@ class AuthService {
         createdAt: DateTime.now(),
       );
 
-      await supabase.from(DbTables.profiles).insert({'id': uid, ...newUser.toMap()});
+      await supabase.from(DbTables.profiles).insert({
+        'id': uid,
+        ...newUser.toMap(),
+      });
       return newUser;
     } catch (e) {
       throw _mapAuthException(e);
@@ -119,12 +122,18 @@ class AuthService {
   /// Updates the FCM Push Token and last seen timestamp of a user's profile row.
   Future<void> updateUserFcmToken(String uid, String? token) async {
     try {
-      await supabase.from(DbTables.profiles).update({
-        'fcmToken': token,
-        'lastSeenAt': AppDateUtils.serverTimestamp(),
-      }).eq('id', uid);
+      await supabase
+          .from(DbTables.profiles)
+          .update({
+            'fcmToken': token,
+            'lastSeenAt': AppDateUtils.serverTimestamp(),
+          })
+          .eq('id', uid);
       if (token != null && token.isNotEmpty) {
-        await supabase.rpc('append_fcm_token', params: {'p_user_id': uid, 'p_token': token});
+        await supabase.rpc(
+          'append_fcm_token',
+          params: {'p_user_id': uid, 'p_token': token},
+        );
       }
     } catch (e) {
       // Log warning to console, do not crash or throw back to user
@@ -135,9 +144,14 @@ class AuthService {
   /// Removes the active FCM token from the user's fcmTokens array on sign out.
   Future<void> removeUserFcmToken(String uid, String token) async {
     try {
-      await supabase.rpc('remove_fcm_token', params: {'p_user_id': uid, 'p_token': token});
+      await supabase.rpc(
+        'remove_fcm_token',
+        params: {'p_user_id': uid, 'p_token': token},
+      );
     } catch (e) {
-      print('Warning: Failed to remove FCM token for user $uid on sign out: $e');
+      print(
+        'Warning: Failed to remove FCM token for user $uid on sign out: $e',
+      );
     }
   }
 
@@ -150,13 +164,16 @@ class AuthService {
     String? department,
   }) async {
     try {
-      await supabase.from(DbTables.profiles).update({
-        'fullName': fullName.trim(),
-        'phone': phone.trim(),
-        'gender': gender,
-        'department': department,
-        'updatedAt': AppDateUtils.serverTimestamp(),
-      }).eq('id', uid);
+      await supabase
+          .from(DbTables.profiles)
+          .update({
+            'fullName': fullName.trim(),
+            'phone': phone.trim(),
+            'gender': gender,
+            'department': department,
+            'updatedAt': AppDateUtils.serverTimestamp(),
+          })
+          .eq('id', uid);
     } catch (e) {
       throw 'Failed to update profile details: ${e.toString()}';
     }
@@ -165,10 +182,13 @@ class AuthService {
   /// Updates the user's profile photo URL in the profiles table.
   Future<void> updateUserProfilePhoto(String uid, String? photoUrl) async {
     try {
-      await supabase.from(DbTables.profiles).update({
-        'photoUrl': photoUrl,
-        'updatedAt': AppDateUtils.serverTimestamp(),
-      }).eq('id', uid);
+      await supabase
+          .from(DbTables.profiles)
+          .update({
+            'photoUrl': photoUrl,
+            'updatedAt': AppDateUtils.serverTimestamp(),
+          })
+          .eq('id', uid);
     } catch (e) {
       throw 'Failed to update profile picture: ${e.toString()}';
     }
@@ -177,10 +197,13 @@ class AuthService {
   /// Updates background location granted setting in the profiles table.
   Future<void> updateBackgroundLocationSetting(String uid, bool granted) async {
     try {
-      await supabase.from(DbTables.profiles).update({
-        'backgroundLocationGranted': granted,
-        'updatedAt': AppDateUtils.serverTimestamp(),
-      }).eq('id', uid);
+      await supabase
+          .from(DbTables.profiles)
+          .update({
+            'backgroundLocationGranted': granted,
+            'updatedAt': AppDateUtils.serverTimestamp(),
+          })
+          .eq('id', uid);
     } catch (e) {
       throw 'Failed to update location preference: ${e.toString()}';
     }
@@ -189,10 +212,13 @@ class AuthService {
   /// Updates daily reminders setting in the profiles table.
   Future<void> updateDailyRemindersSetting(String uid, bool enabled) async {
     try {
-      await supabase.from(DbTables.profiles).update({
-        'dailyRemindersOn': enabled,
-        'updatedAt': AppDateUtils.serverTimestamp(),
-      }).eq('id', uid);
+      await supabase
+          .from(DbTables.profiles)
+          .update({
+            'dailyRemindersOn': enabled,
+            'updatedAt': AppDateUtils.serverTimestamp(),
+          })
+          .eq('id', uid);
     } catch (e) {
       throw 'Failed to update reminder preference: ${e.toString()}';
     }
@@ -205,13 +231,16 @@ class AuthService {
       if (msg.contains('invalid login credentials')) {
         return 'Incorrect email or password. Please verify and try again.';
       }
-      if (msg.contains('user already registered') || msg.contains('already registered')) {
+      if (msg.contains('user already registered') ||
+          msg.contains('already registered')) {
         return 'That email is already registered. Try logging in instead.';
       }
-      if (msg.contains('password should be at least') || msg.contains('weak password')) {
+      if (msg.contains('password should be at least') ||
+          msg.contains('weak password')) {
         return 'The password provided is too weak. Please use at least 6 characters.';
       }
-      if (msg.contains('unable to validate email') || msg.contains('invalid email')) {
+      if (msg.contains('unable to validate email') ||
+          msg.contains('invalid email')) {
         return 'The email address is invalid.';
       }
       if (msg.contains('email not confirmed')) {

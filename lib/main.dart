@@ -22,9 +22,7 @@ import 'screens/auth/splash_screen.dart';
 
 @pragma('vm:entry-point')
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   print('FCM background message received: ${message.messageId}');
 }
 
@@ -35,9 +33,7 @@ void main() async {
   await SupabaseConfig.initialize();
 
   // Firebase is kept solely for Cloud Messaging (push notification delivery)
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
   // Register FCM background handler
   try {
@@ -48,10 +44,7 @@ void main() async {
 
   // Initialize background location tracking via Workmanager
   try {
-    await Workmanager().initialize(
-      callbackDispatcher,
-      isInDebugMode: false,
-    );
+    await Workmanager().initialize(callbackDispatcher, isInDebugMode: false);
     print('Workmanager: Initialized successfully.');
   } catch (e) {
     print('Workmanager Warning: Failed to initialize: $e');
@@ -95,9 +88,7 @@ void main() async {
         ChangeNotifierProvider<NotificationProvider>(
           create: (_) => NotificationProvider(notificationService),
         ),
-        Provider<LocationService>.value(
-          value: locationService,
-        ),
+        Provider<LocationService>.value(value: locationService),
       ],
       child: const PolyCleanApp(),
     ),

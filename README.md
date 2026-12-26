@@ -1,17 +1,32 @@
-# polyclean
+# PolyClean
 
-A new Flutter project.
+A campus waste management and smart bin reporting app built with Flutter and Supabase.
 
-## Getting Started
+## Features
 
-This project is a starting point for a Flutter application.
+- **User Portal:** View nearby smart bins, inspect bin fill levels, submit waste/maintenance reports with photos and GPS location, and receive status notifications.
+- **Admin Portal:** Monitor bin status across campus, review and resolve user reports, manage bins and users, and send broadcast alerts.
 
-A few resources to get you started if this is your first Flutter project:
+## Tech Stack
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+- **Frontend:** Flutter, Dart, Provider
+- **Backend & Storage:** Supabase (PostgreSQL, Auth, Storage, Edge Functions)
+- **Location & Notifications:** Geolocator, Firebase Cloud Messaging, Workmanager, Local Notifications
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Setup
+
+1. Clone the repository and install dependencies:
+   ```bash
+   flutter pub get
+   ```
+
+2. Configure environment variables:
+   ```bash
+   cp .env.example .env
+   ```
+   Fill in your Supabase project URL and anon/publishable key in `.env`.
+
+3. Run the app:
+   ```bash
+   flutter run --dart-define-from-file=.env
+   ```

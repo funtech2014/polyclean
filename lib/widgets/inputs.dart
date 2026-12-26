@@ -44,10 +44,7 @@ class AppTextField extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          label.toUpperCase(),
-          style: AppTextStyles.eyebrow,
-        ),
+        Text(label.toUpperCase(), style: AppTextStyles.eyebrow),
         const SizedBox(height: AppSpacing.xs4),
         TextField(
           controller: controller,
@@ -62,7 +59,9 @@ class AppTextField extends StatelessWidget {
           decoration: InputDecoration(
             hintText: hintText,
             counterText: '',
-            prefixIcon: prefixIcon != null ? Icon(prefixIcon, color: AppColors.muted, size: 20) : null,
+            prefixIcon: prefixIcon != null
+                ? Icon(prefixIcon, color: AppColors.muted, size: 20)
+                : null,
             suffixIcon: suffixIcon != null
                 ? GestureDetector(
                     onTap: onSuffixTap,
@@ -70,7 +69,9 @@ class AppTextField extends StatelessWidget {
                   )
                 : null,
             errorText: errorText,
-            errorStyle: AppTextStyles.bodyMedium.copyWith(color: AppColors.danger),
+            errorStyle: AppTextStyles.bodyMedium.copyWith(
+              color: AppColors.danger,
+            ),
           ),
         ),
       ],
@@ -116,22 +117,24 @@ class AppDropdown<T> extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          label.toUpperCase(),
-          style: AppTextStyles.eyebrow,
-        ),
+        Text(label.toUpperCase(), style: AppTextStyles.eyebrow),
         const SizedBox(height: AppSpacing.xs4),
         DropdownButtonFormField<T>(
           initialValue: value,
           isExpanded: true,
-          icon: const Icon(Icons.keyboard_arrow_down_rounded, color: AppColors.muted),
+          icon: const Icon(
+            Icons.keyboard_arrow_down_rounded,
+            color: AppColors.muted,
+          ),
           style: AppTextStyles.bodyLarge.copyWith(color: AppColors.ink),
           dropdownColor: AppColors.surface,
           borderRadius: BorderRadius.circular(AppSpacing.inputRadius),
           decoration: InputDecoration(
             hintText: hintText,
             errorText: errorText,
-            errorStyle: AppTextStyles.bodyMedium.copyWith(color: AppColors.danger),
+            errorStyle: AppTextStyles.bodyMedium.copyWith(
+              color: AppColors.danger,
+            ),
           ),
           items: items
               .map(
@@ -145,7 +148,10 @@ class AppDropdown<T> extends StatelessWidget {
                         const SizedBox(width: AppSpacing.s8),
                       ],
                       Flexible(
-                        child: Text(item.label, overflow: TextOverflow.ellipsis),
+                        child: Text(
+                          item.label,
+                          overflow: TextOverflow.ellipsis,
+                        ),
                       ),
                     ],
                   ),

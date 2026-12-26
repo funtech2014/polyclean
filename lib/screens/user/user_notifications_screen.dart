@@ -18,12 +18,13 @@ class UserNotificationsScreen extends StatelessWidget {
     final user = authProvider.currentUser;
 
     if (user == null) {
-      return const Scaffold(
-        body: Center(child: CircularProgressIndicator()),
-      );
+      return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
 
-    final notifProvider = Provider.of<NotificationProvider>(context, listen: false);
+    final notifProvider = Provider.of<NotificationProvider>(
+      context,
+      listen: false,
+    );
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -39,7 +40,10 @@ class UserNotificationsScreen extends StatelessWidget {
               try {
                 await notifProvider.markAllAsRead(user.uid);
                 if (context.mounted) {
-                  AppSnackbar.showSuccess(context, 'All notifications marked as read!');
+                  AppSnackbar.showSuccess(
+                    context,
+                    'All notifications marked as read!',
+                  );
                 }
               } catch (e) {
                 if (context.mounted) {
@@ -49,7 +53,9 @@ class UserNotificationsScreen extends StatelessWidget {
             },
             child: Text(
               'Read all',
-              style: AppTextStyles.bodyMediumPrimary.copyWith(fontWeight: FontWeight.bold),
+              style: AppTextStyles.bodyMediumPrimary.copyWith(
+                fontWeight: FontWeight.bold,
+              ),
             ),
           ),
           const SizedBox(width: 8),
@@ -71,7 +77,8 @@ class UserNotificationsScreen extends StatelessWidget {
               return const EmptyState(
                 icon: Icons.notifications_none_rounded,
                 headline: 'All caught up!',
-                description: 'You have no new messages or announcements. We\'ll alert you here when there are updates.',
+                description:
+                    'You have no new messages or announcements. We\'ll alert you here when there are updates.',
               );
             }
 
@@ -80,7 +87,9 @@ class UserNotificationsScreen extends StatelessWidget {
               padding: const EdgeInsets.all(AppSpacing.screenHorizontalPadding),
               itemBuilder: (context, index) {
                 final notif = notifications[index];
-                final formattedDate = DateFormat('MMM dd, yyyy · hh:mm a').format(notif.createdAt);
+                final formattedDate = DateFormat(
+                  'MMM dd, yyyy · hh:mm a',
+                ).format(notif.createdAt);
 
                 return Dismissible(
                   key: Key(notif.notificationId),
@@ -89,19 +98,31 @@ class UserNotificationsScreen extends StatelessWidget {
                     padding: const EdgeInsets.only(right: 20),
                     alignment: Alignment.centerRight,
                     color: AppColors.danger,
-                    child: const Icon(Icons.delete_outline, color: Colors.white, size: 28),
+                    child: const Icon(
+                      Icons.delete_outline,
+                      color: Colors.white,
+                      size: 28,
+                    ),
                   ),
                   onDismissed: (_) {
-                    notifProvider.deleteNotification(user.uid, notif.notificationId);
+                    notifProvider.deleteNotification(
+                      user.uid,
+                      notif.notificationId,
+                    );
                     AppSnackbar.showSuccess(context, 'Alert dismissed');
                   },
                   child: Padding(
-                    padding: const EdgeInsets.only(bottom: AppSpacing.cardVerticalGap),
+                    padding: const EdgeInsets.only(
+                      bottom: AppSpacing.cardVerticalGap,
+                    ),
                     child: AppCard(
                       padding: const EdgeInsets.all(12),
                       onTap: () {
                         if (!notif.isRead) {
-                          notifProvider.markAsRead(user.uid, notif.notificationId);
+                          notifProvider.markAsRead(
+                            user.uid,
+                            notif.notificationId,
+                          );
                         }
                       },
                       child: Row(
@@ -113,16 +134,26 @@ class UserNotificationsScreen extends StatelessWidget {
                             decoration: BoxDecoration(
                               color: notif.type.toLowerCase() == 'broadcast'
                                   ? AppColors.accentPurpleSurface
-                                  : (notif.type.toLowerCase() == 'resolved' ? AppColors.getStatusSurfaceColor('resolved') : AppColors.getStatusSurfaceColor('in_progress')),
+                                  : (notif.type.toLowerCase() == 'resolved'
+                                        ? AppColors.getStatusSurfaceColor(
+                                            'resolved',
+                                          )
+                                        : AppColors.getStatusSurfaceColor(
+                                            'in_progress',
+                                          )),
                               shape: BoxShape.circle,
                             ),
                             child: Icon(
                               notif.type.toLowerCase() == 'broadcast'
-                                      ? Icons.campaign_outlined
-                                      : (notif.type.toLowerCase() == 'resolved' ? Icons.check_circle_outline : Icons.notifications_active_outlined),
+                                  ? Icons.campaign_outlined
+                                  : (notif.type.toLowerCase() == 'resolved'
+                                        ? Icons.check_circle_outline
+                                        : Icons.notifications_active_outlined),
                               color: notif.type.toLowerCase() == 'broadcast'
-                                      ? AppColors.accentPurple
-                                      : (notif.type.toLowerCase() == 'resolved' ? AppColors.success : AppColors.primary),
+                                  ? AppColors.accentPurple
+                                  : (notif.type.toLowerCase() == 'resolved'
+                                        ? AppColors.success
+                                        : AppColors.primary),
                               size: 20,
                             ),
                           ),
@@ -132,13 +163,16 @@ class UserNotificationsScreen extends StatelessWidget {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Row(
-                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
                                   children: [
                                     Expanded(
                                       child: Text(
                                         notif.title,
                                         style: AppTextStyles.bodyLarge.copyWith(
-                                          fontWeight: notif.isRead ? FontWeight.normal : FontWeight.bold,
+                                          fontWeight: notif.isRead
+                                              ? FontWeight.normal
+                                              : FontWeight.bold,
                                           color: AppColors.ink,
                                         ),
                                       ),
@@ -158,13 +192,17 @@ class UserNotificationsScreen extends StatelessWidget {
                                 Text(
                                   notif.body,
                                   style: AppTextStyles.bodyMedium.copyWith(
-                                    color: notif.isRead ? AppColors.muted : AppColors.body,
+                                    color: notif.isRead
+                                        ? AppColors.muted
+                                        : AppColors.body,
                                   ),
                                 ),
                                 const SizedBox(height: 4),
                                 Text(
                                   formattedDate,
-                                  style: AppTextStyles.bodyMediumMuted.copyWith(fontSize: AppColors.sizeEyebrow),
+                                  style: AppTextStyles.bodyMediumMuted.copyWith(
+                                    fontSize: AppColors.sizeEyebrow,
+                                  ),
                                 ),
                               ],
                             ),

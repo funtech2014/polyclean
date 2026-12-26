@@ -13,13 +13,17 @@ class UserReportDetailScreen extends StatelessWidget {
 
   const UserReportDetailScreen({super.key, required this.reportId});
 
-  void _confirmDeleteReport(BuildContext context, ReportProvider reportProvider) async {
+  void _confirmDeleteReport(
+    BuildContext context,
+    ReportProvider reportProvider,
+  ) async {
     final bool? confirm = await showDialog<bool>(
       context: context,
       builder: (context) {
         return const ConfirmDialog(
           title: 'DELETE REPORT',
-          content: 'Are you sure you want to permanently delete this report? This will remove all associated images from Cloud Storage and database history.',
+          content:
+              'Are you sure you want to permanently delete this report? This will remove all associated images from Cloud Storage and database history.',
           confirmText: 'Delete',
           cancelText: 'Cancel',
           isDestructive: true,
@@ -67,21 +71,28 @@ class UserReportDetailScreen extends StatelessWidget {
               return EmptyState(
                 icon: Icons.error_outline_rounded,
                 headline: 'Error loading details',
-                description: 'We were unable to find or load the requested waste report details.',
+                description:
+                    'We were unable to find or load the requested waste report details.',
                 actionText: 'Back',
                 onActionTap: () => Navigator.pop(context),
               );
             }
 
             final report = snapshot.data!;
-            final formattedDate = DateFormat('MMMM dd, yyyy · hh:mm a').format(report.createdAt);
+            final formattedDate = DateFormat(
+              'MMMM dd, yyyy · hh:mm a',
+            ).format(report.createdAt);
 
             final updatedDate = report.updatedAt != null
-                ? DateFormat('MMMM dd, yyyy · hh:mm a').format(report.updatedAt!)
+                ? DateFormat(
+                    'MMMM dd, yyyy · hh:mm a',
+                  ).format(report.updatedAt!)
                 : null;
 
             final resolvedDate = report.resolvedAt != null
-                ? DateFormat('MMMM dd, yyyy · hh:mm a').format(report.resolvedAt!)
+                ? DateFormat(
+                    'MMMM dd, yyyy · hh:mm a',
+                  ).format(report.resolvedAt!)
                 : null;
 
             final isPending = report.status.toLowerCase() == 'pending';
@@ -92,31 +103,48 @@ class UserReportDetailScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   // 1. Signature Visual Banner Photo (If exists)
-                  if (report.imageUrl != null && report.imageUrl!.trim().isNotEmpty) ...[
+                  if (report.imageUrl != null &&
+                      report.imageUrl!.trim().isNotEmpty) ...[
                     Container(
                       width: double.infinity,
                       height: 220,
                       decoration: BoxDecoration(
                         boxShadow: AppSpacing.shadowCard,
-                        borderRadius: BorderRadius.circular(AppSpacing.cardRadius),
+                        borderRadius: BorderRadius.circular(
+                          AppSpacing.cardRadius,
+                        ),
                       ),
                       child: ClipRRect(
-                        borderRadius: BorderRadius.circular(AppSpacing.cardRadius),
+                        borderRadius: BorderRadius.circular(
+                          AppSpacing.cardRadius,
+                        ),
                         child: Image.network(
                           report.imageUrl!,
                           fit: BoxFit.cover,
                           loadingBuilder: (context, child, loadingProgress) {
                             if (loadingProgress == null) return child;
-                            return const Center(child: CircularProgressIndicator());
+                            return const Center(
+                              child: CircularProgressIndicator(),
+                            );
                           },
                           errorBuilder: (_, __, ___) => Container(
                             color: AppColors.border,
                             child: const Column(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                Icon(Icons.broken_image_outlined, size: 48, color: AppColors.muted),
+                                Icon(
+                                  Icons.broken_image_outlined,
+                                  size: 48,
+                                  color: AppColors.muted,
+                                ),
                                 SizedBox(height: 8),
-                                Text('Failed to load report image', style: TextStyle(fontFamily: 'Inter', color: AppColors.muted)),
+                                Text(
+                                  'Failed to load report image',
+                                  style: TextStyle(
+                                    fontFamily: 'Inter',
+                                    color: AppColors.muted,
+                                  ),
+                                ),
                               ],
                             ),
                           ),
@@ -132,10 +160,7 @@ class UserReportDetailScreen extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Expanded(
-                        child: Text(
-                          report.title,
-                          style: AppTextStyles.h2,
-                        ),
+                        child: Text(report.title, style: AppTextStyles.h2),
                       ),
                       const SizedBox(width: 8),
                       StatusChip(status: report.status),
@@ -147,18 +172,28 @@ class UserReportDetailScreen extends StatelessWidget {
                   Row(
                     children: [
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 4,
+                        ),
                         decoration: BoxDecoration(
                           color: AppColors.primarySurface,
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: Row(
                           children: [
-                            const Icon(Icons.priority_high_outlined, color: AppColors.primary, size: 12),
+                            const Icon(
+                              Icons.priority_high_outlined,
+                              color: AppColors.primary,
+                              size: 12,
+                            ),
                             const SizedBox(width: 4),
                             Text(
                               '${report.priority.toUpperCase()} PRIORITY',
-                              style: AppTextStyles.eyebrow.copyWith(color: AppColors.primary, fontWeight: FontWeight.bold),
+                              style: AppTextStyles.eyebrow.copyWith(
+                                color: AppColors.primary,
+                                fontWeight: FontWeight.bold,
+                              ),
                             ),
                           ],
                         ),
@@ -184,7 +219,10 @@ class UserReportDetailScreen extends StatelessWidget {
                   const SizedBox(height: 6),
                   Text(
                     report.description,
-                    style: AppTextStyles.bodyLarge.copyWith(height: 1.6, color: AppColors.ink),
+                    style: AppTextStyles.bodyLarge.copyWith(
+                      height: 1.6,
+                      color: AppColors.ink,
+                    ),
                   ),
 
                   const SizedBox(height: 24),
@@ -196,17 +234,33 @@ class UserReportDetailScreen extends StatelessWidget {
                     padding: const EdgeInsets.all(12),
                     child: Row(
                       children: [
-                        const Icon(Icons.location_on_outlined, color: AppColors.danger, size: 28),
+                        const Icon(
+                          Icons.location_on_outlined,
+                          color: AppColors.danger,
+                          size: 28,
+                        ),
                         const SizedBox(width: 14),
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(report.locationName, style: AppTextStyles.bodyLarge.copyWith(fontWeight: FontWeight.bold)),
-                              if (report.latitude != null && report.longitude != null)
-                                Text('Coordinates: (${report.latitude!.toStringAsFixed(5)}, ${report.longitude!.toStringAsFixed(5)})', style: AppTextStyles.bodyMediumMuted)
+                              Text(
+                                report.locationName,
+                                style: AppTextStyles.bodyLarge.copyWith(
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              if (report.latitude != null &&
+                                  report.longitude != null)
+                                Text(
+                                  'Coordinates: (${report.latitude!.toStringAsFixed(5)}, ${report.longitude!.toStringAsFixed(5)})',
+                                  style: AppTextStyles.bodyMediumMuted,
+                                )
                               else
-                                Text('General campus area', style: AppTextStyles.bodyMediumMuted),
+                                Text(
+                                  'General campus area',
+                                  style: AppTextStyles.bodyMediumMuted,
+                                ),
                             ],
                           ),
                         ),
@@ -217,7 +271,10 @@ class UserReportDetailScreen extends StatelessWidget {
                   const SizedBox(height: 24),
 
                   // 6. Timeline and Assignments Card
-                  Text('CLEANING ASSIGNMENT STATUS', style: AppTextStyles.eyebrow),
+                  Text(
+                    'CLEANING ASSIGNMENT STATUS',
+                    style: AppTextStyles.eyebrow,
+                  ),
                   const SizedBox(height: 8),
                   AppCard(
                     padding: const EdgeInsets.all(16),
@@ -225,21 +282,32 @@ class UserReportDetailScreen extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         DetailRow(
-                          icon: report.assignedTo != null ? Icons.check_circle : Icons.radio_button_unchecked,
+                          icon: report.assignedTo != null
+                              ? Icons.check_circle
+                              : Icons.radio_button_unchecked,
                           label: 'Assigned Cleaning Crew',
                           value: report.assignedTo ?? 'Pending Assignment',
                           isDone: report.assignedTo != null,
                         ),
                         const Divider(color: AppColors.border, height: 24),
                         DetailRow(
-                          icon: report.adminNote != null ? Icons.check_circle : Icons.radio_button_unchecked,
+                          icon: report.adminNote != null
+                              ? Icons.check_circle
+                              : Icons.radio_button_unchecked,
                           label: 'Admin Action Note',
-                          value: report.adminNote ?? 'No comments or actions documented yet.',
+                          value:
+                              report.adminNote ??
+                              'No comments or actions documented yet.',
                           isDone: report.adminNote != null,
                         ),
                         if (updatedDate != null) ...[
                           const Divider(color: AppColors.border, height: 24),
-                          DetailRow(icon: Icons.check_circle, label: 'Last Status Update', value: updatedDate, isDone: true),
+                          DetailRow(
+                            icon: Icons.check_circle,
+                            label: 'Last Status Update',
+                            value: updatedDate,
+                            isDone: true,
+                          ),
                         ],
                         if (resolvedDate != null) ...[
                           const Divider(color: AppColors.border, height: 24),
@@ -261,7 +329,8 @@ class UserReportDetailScreen extends StatelessWidget {
                   if (isPending) ...[
                     SecondaryButton(
                       text: 'Cancel and Delete Report',
-                      onPressed: () => _confirmDeleteReport(context, reportProvider),
+                      onPressed: () =>
+                          _confirmDeleteReport(context, reportProvider),
                       icon: Icons.delete_outline_rounded,
                       isDestructive: true,
                     ),

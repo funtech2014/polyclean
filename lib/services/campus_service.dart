@@ -30,7 +30,9 @@ class CampusService {
   /// Streams every configured campus, newest state first. Each entry carries
   /// its row `id` alongside the stored fields.
   Stream<List<Map<String, dynamic>>> streamCampuses() {
-    return supabase.from(DbTables.campuses).stream(primaryKey: ['id']).map((rows) {
+    return supabase.from(DbTables.campuses).stream(primaryKey: ['id']).map((
+      rows,
+    ) {
       return rows.map((row) => {'id': row['id'], ...row}).toList();
     });
   }
@@ -61,7 +63,9 @@ class CampusService {
     const double metresPerDegreeLat = 111320;
     final double latDelta = halfSideMetres / metresPerDegreeLat;
     final double lngDelta =
-        halfSideMetres / (metresPerDegreeLat * cos(latitude * pi / 180).abs().clamp(0.000001, 1.0));
+        halfSideMetres /
+        (metresPerDegreeLat *
+            cos(latitude * pi / 180).abs().clamp(0.000001, 1.0));
 
     await supabase.from(DbTables.campuses).upsert({
       'id': testCampusId,
@@ -85,8 +89,11 @@ class CampusService {
   Future<void> useEdeCampus() async {
     await supabase.from(DbTables.campuses).delete().eq('id', testCampusId);
 
-    final edeDoc =
-        await supabase.from(DbTables.campuses).select().eq('id', edeCampusId).maybeSingle();
+    final edeDoc = await supabase
+        .from(DbTables.campuses)
+        .select()
+        .eq('id', edeCampusId)
+        .maybeSingle();
     if (edeDoc == null) {
       await supabase.from(DbTables.campuses).insert({
         'id': edeCampusId,
@@ -100,8 +107,11 @@ class CampusService {
 
   /// Whether the temporary test geofence is currently active.
   Future<bool> isTestLocationActive() async {
-    final doc =
-        await supabase.from(DbTables.campuses).select('id').eq('id', testCampusId).maybeSingle();
+    final doc = await supabase
+        .from(DbTables.campuses)
+        .select('id')
+        .eq('id', testCampusId)
+        .maybeSingle();
     return doc != null;
   }
 }

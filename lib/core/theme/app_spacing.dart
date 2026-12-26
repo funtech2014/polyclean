@@ -42,7 +42,10 @@ class AppSpacing {
   static const SizedBox gapMedium = SizedBox(height: md, width: md);
 
   // High-density paddings
-  static const EdgeInsets edgeInsetsScreen = EdgeInsets.symmetric(horizontal: lg, vertical: md);
+  static const EdgeInsets edgeInsetsScreen = EdgeInsets.symmetric(
+    horizontal: lg,
+    vertical: md,
+  );
   static const EdgeInsets edgeInsetsCard = EdgeInsets.all(md);
 
   // Soft-shadow presets — a single source of truth for the ambient shadows
@@ -69,6 +72,10 @@ class AppSpacing {
   ];
 
   static List<BoxShadow> shadowHeader({Color tint = AppColors.primaryDark}) => [
-        BoxShadow(color: tint.withOpacity(0.28), blurRadius: 24, offset: const Offset(0, 12)),
-      ];
+    BoxShadow(
+      color: tint.withOpacity(0.28),
+      blurRadius: 24,
+      offset: const Offset(0, 12),
+    ),
+  ];
 }

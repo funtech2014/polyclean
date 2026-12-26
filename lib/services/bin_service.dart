@@ -16,7 +16,9 @@ class BinService {
   /// Streams all bins (active, damaged, or removed).
   Stream<List<BinModel>> streamBins() {
     return supabase.from(DbTables.bins).stream(primaryKey: ['id']).map((rows) {
-      return rows.map((row) => BinModel.fromMap(row, row['id'] as String)).toList();
+      return rows
+          .map((row) => BinModel.fromMap(row, row['id'] as String))
+          .toList();
     });
   }
 
@@ -27,7 +29,9 @@ class BinService {
         .stream(primaryKey: ['id'])
         .eq('status', AppConstants.binStatusActive)
         .map((rows) {
-          return rows.map((row) => BinModel.fromMap(row, row['id'] as String)).toList();
+          return rows
+              .map((row) => BinModel.fromMap(row, row['id'] as String))
+              .toList();
         });
   }
 
@@ -48,7 +52,10 @@ class BinService {
   /// Adds a new campus waste bin.
   Future<void> addBin(BinModel bin) async {
     try {
-      await supabase.from(DbTables.bins).insert({'id': bin.binId, ...bin.toMap()});
+      await supabase.from(DbTables.bins).insert({
+        'id': bin.binId,
+        ...bin.toMap(),
+      });
     } catch (e) {
       throw 'Failed to add bin: ${e.toString()}';
     }
@@ -64,7 +71,10 @@ class BinService {
           .maybeSingle();
       final previousLevel = (snapshot?['fillLevel'] as String?)?.toLowerCase();
 
-      await supabase.from(DbTables.bins).update(bin.toMap()).eq('id', bin.binId);
+      await supabase
+          .from(DbTables.bins)
+          .update(bin.toMap())
+          .eq('id', bin.binId);
 
       final newLevel = bin.fillLevel.toLowerCase();
       if (snapshot != null && previousLevel != newLevel) {
@@ -72,7 +82,9 @@ class BinService {
           await _notificationService.broadcast(
             NotificationModel(
               notificationId: '',
-              title: newLevel == AppConstants.fillFull ? 'Bin Full Nearby 🗑️' : 'Bin Emptied 🎉',
+              title: newLevel == AppConstants.fillFull
+                  ? 'Bin Full Nearby 🗑️'
+                  : 'Bin Emptied 🎉',
               body: newLevel == AppConstants.fillFull
                   ? '${bin.name} at ${bin.locationName} is full. Please use another bin.'
                   : '${bin.name} at ${bin.locationName} has been emptied and is ready for use.',
@@ -104,7 +116,10 @@ class BinService {
           .maybeSingle();
       final previousLevel = (snapshot?['fillLevel'] as String?)?.toLowerCase();
 
-      await supabase.from(DbTables.bins).update({'fillLevel': fillLevel}).eq('id', binId);
+      await supabase
+          .from(DbTables.bins)
+          .update({'fillLevel': fillLevel})
+          .eq('id', binId);
 
       final newLevel = fillLevel.toLowerCase();
       if (snapshot != null && previousLevel != newLevel) {
@@ -113,7 +128,9 @@ class BinService {
           await _notificationService.broadcast(
             NotificationModel(
               notificationId: '',
-              title: newLevel == AppConstants.fillFull ? 'Bin Full Nearby 🗑️' : 'Bin Emptied 🎉',
+              title: newLevel == AppConstants.fillFull
+                  ? 'Bin Full Nearby 🗑️'
+                  : 'Bin Emptied 🎉',
               body: newLevel == AppConstants.fillFull
                   ? '${bin.name} at ${bin.locationName} is full. Please use another bin.'
                   : '${bin.name} at ${bin.locationName} has been emptied and is ready for use.',
@@ -122,7 +139,9 @@ class BinService {
             ),
           );
         } catch (e) {
-          print('BinService: updateFillLevel broadcast notification failed: $e');
+          print(
+            'BinService: updateFillLevel broadcast notification failed: $e',
+          );
         }
       }
     } catch (e) {
@@ -140,10 +159,13 @@ class BinService {
           .maybeSingle();
       final previousLevel = (snapshot?['fillLevel'] as String?)?.toLowerCase();
 
-      await supabase.from(DbTables.bins).update({
-        'fillLevel': AppConstants.fillEmpty,
-        'lastEmptiedAt': AppDateUtils.serverTimestamp(),
-      }).eq('id', binId);
+      await supabase
+          .from(DbTables.bins)
+          .update({
+            'fillLevel': AppConstants.fillEmpty,
+            'lastEmptiedAt': AppDateUtils.serverTimestamp(),
+          })
+          .eq('id', binId);
 
       if (snapshot != null && previousLevel != AppConstants.fillEmpty) {
         final bin = BinModel.fromMap(snapshot, binId);
@@ -152,7 +174,8 @@ class BinService {
             NotificationModel(
               notificationId: '',
               title: 'Bin Emptied 🎉',
-              body: '${bin.name} at ${bin.locationName} has been emptied and is ready for use.',
+              body:
+                  '${bin.name} at ${bin.locationName} has been emptied and is ready for use.',
               type: AppConstants.notificationStatusUpdate,
               createdAt: DateTime.now(),
             ),
@@ -180,8 +203,18 @@ class BinService {
   List<BinModel> sortByDistance(List<BinModel> bins, double lat, double lng) {
     final sortedList = List<BinModel>.from(bins);
     sortedList.sort((a, b) {
-      final distA = DistanceUtils.calculateDistance(lat, lng, a.latitude, a.longitude);
-      final distB = DistanceUtils.calculateDistance(lat, lng, b.latitude, b.longitude);
+      final distA = DistanceUtils.calculateDistance(
+        lat,
+        lng,
+        a.latitude,
+        a.longitude,
+      );
+      final distB = DistanceUtils.calculateDistance(
+        lat,
+        lng,
+        b.latitude,
+        b.longitude,
+      );
       return distA.compareTo(distB);
     });
     return sortedList;

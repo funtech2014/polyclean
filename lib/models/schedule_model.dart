@@ -24,36 +24,52 @@ class ScheduleModel {
     this.isActive = true,
     required this.createdBy,
     required this.createdAt,
-  })  : dayOfWeek = dayOfWeek ?? _mapWeekdayToId(weekday),
-        timeLabel = timeLabel ?? timeSlot ?? '',
-        team = team ?? 'Green Crew';
+  }) : dayOfWeek = dayOfWeek ?? _mapWeekdayToId(weekday),
+       timeLabel = timeLabel ?? timeSlot ?? '',
+       team = team ?? 'Green Crew';
 
   // Helper to map weekday string to ID (1-7)
   static int _mapWeekdayToId(String? day) {
     if (day == null) return 1;
     switch (day.trim().toLowerCase()) {
-      case 'monday': return 1;
-      case 'tuesday': return 2;
-      case 'wednesday': return 3;
-      case 'thursday': return 4;
-      case 'friday': return 5;
-      case 'saturday': return 6;
-      case 'sunday': return 7;
-      default: return 1;
+      case 'monday':
+        return 1;
+      case 'tuesday':
+        return 2;
+      case 'wednesday':
+        return 3;
+      case 'thursday':
+        return 4;
+      case 'friday':
+        return 5;
+      case 'saturday':
+        return 6;
+      case 'sunday':
+        return 7;
+      default:
+        return 1;
     }
   }
 
   // Getters for frontend UI compatibility
   String get weekday {
     switch (dayOfWeek) {
-      case 1: return 'Monday';
-      case 2: return 'Tuesday';
-      case 3: return 'Wednesday';
-      case 4: return 'Thursday';
-      case 5: return 'Friday';
-      case 6: return 'Saturday';
-      case 7: return 'Sunday';
-      default: return 'Monday';
+      case 1:
+        return 'Monday';
+      case 2:
+        return 'Tuesday';
+      case 3:
+        return 'Wednesday';
+      case 4:
+        return 'Thursday';
+      case 5:
+        return 'Friday';
+      case 6:
+        return 'Saturday';
+      case 7:
+        return 'Sunday';
+      default:
+        return 'Monday';
     }
   }
 

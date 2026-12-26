@@ -13,7 +13,6 @@ import '../../core/utils/date_utils.dart';
 import '../../widgets/shared_widgets.dart';
 import '../user/user_notifications_screen.dart';
 
-
 class AdminDashboardScreen extends StatefulWidget {
   final VoidCallback? onMenuPressed;
   const AdminDashboardScreen({super.key, this.onMenuPressed});
@@ -44,7 +43,10 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
     });
 
     try {
-      final reportProvider = Provider.of<ReportProvider>(context, listen: false);
+      final reportProvider = Provider.of<ReportProvider>(
+        context,
+        listen: false,
+      );
       final counts = await reportProvider.getReportCounts();
       final avgHours = await reportProvider.getAverageResponseTimeHours();
       final vols = await _getWeeklyVolumes();
@@ -71,7 +73,9 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
     try {
       final now = DateTime.now();
       final sevenDaysAgo = now.subtract(const Duration(days: 7));
-      final rows = await supabase.from(DbTables.reports).select('reportType, createdAt');
+      final rows = await supabase
+          .from(DbTables.reports)
+          .select('reportType, createdAt');
 
       final List<double> vols = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0];
       for (final data in rows) {
@@ -94,16 +98,24 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
 
   Widget _buildNotificationBell(String uid) {
     return StreamBuilder<int>(
-      stream: Provider.of<NotificationProvider>(context, listen: false).streamUnreadCount(uid),
+      stream: Provider.of<NotificationProvider>(
+        context,
+        listen: false,
+      ).streamUnreadCount(uid),
       builder: (context, snapshot) {
         final count = snapshot.data ?? 0;
         return Stack(
           children: [
             IconButton(
-              icon: const Icon(Icons.notifications_none_rounded, color: AppColors.ink),
+              icon: const Icon(
+                Icons.notifications_none_rounded,
+                color: AppColors.ink,
+              ),
               onPressed: () {
                 Navigator.of(context).push(
-                  MaterialPageRoute(builder: (context) => const UserNotificationsScreen()),
+                  MaterialPageRoute(
+                    builder: (context) => const UserNotificationsScreen(),
+                  ),
                 );
               },
             ),
@@ -113,11 +125,21 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                 top: 6,
                 child: Container(
                   padding: const EdgeInsets.all(4),
-                  decoration: const BoxDecoration(color: AppColors.danger, shape: BoxShape.circle),
-                  constraints: const BoxConstraints(minWidth: 16, minHeight: 16),
+                  decoration: const BoxDecoration(
+                    color: AppColors.danger,
+                    shape: BoxShape.circle,
+                  ),
+                  constraints: const BoxConstraints(
+                    minWidth: 16,
+                    minHeight: 16,
+                  ),
                   child: Text(
                     count > 9 ? '9+' : count.toString(),
-                    style: const TextStyle(color: Colors.white, fontSize: AppColors.sizeBadge, fontWeight: FontWeight.bold),
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: AppColors.sizeBadge,
+                      fontWeight: FontWeight.bold,
+                    ),
                     textAlign: TextAlign.center,
                   ),
                 ),
@@ -134,17 +156,20 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
     final user = authProvider.currentUser;
 
     if (user == null) {
-      return const Scaffold(
-        body: Center(child: CircularProgressIndicator()),
-      );
+      return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
 
-    final int totalReports = _statusCounts.values.fold(0, (sum, count) => sum + count);
+    final int totalReports = _statusCounts.values.fold(
+      0,
+      (sum, count) => sum + count,
+    );
     final int pending = _statusCounts['pending'] ?? 0;
     final int resolved = _statusCounts['resolved'] ?? 0;
     final int inProgress = _statusCounts['in_progress'] ?? 0;
 
-    final maxVal = _weeklyVolumes.isNotEmpty ? _weeklyVolumes.reduce((curr, next) => curr > next ? curr : next) : 0.0;
+    final maxVal = _weeklyVolumes.isNotEmpty
+        ? _weeklyVolumes.reduce((curr, next) => curr > next ? curr : next)
+        : 0.0;
     final double maxY = maxVal < 5.0 ? 5.0 : maxVal + 1.0;
 
     return Scaffold(
@@ -158,10 +183,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
             : null,
         title: Text('Dashboard', style: AppTextStyles.h3),
         elevation: 0,
-        actions: [
-          _buildNotificationBell(user.uid),
-          const SizedBox(width: 8),
-        ],
+        actions: [_buildNotificationBell(user.uid), const SizedBox(width: 8)],
       ),
       body: SafeArea(
         child: RefreshIndicator(
@@ -181,15 +203,25 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                       // Welcome & Greeting Row
                       Row(
                         children: [
-                          AppAvatar(photoUrl: user.photoUrl, fullName: user.fullName, radius: 24),
+                          AppAvatar(
+                            photoUrl: user.photoUrl,
+                            fullName: user.fullName,
+                            radius: 24,
+                          ),
                           const SizedBox(width: 12),
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text('WORKSPACE CONTROL', style: AppTextStyles.eyebrow),
-                              Text('Welcome, ${user.fullName.split(' ')[0]}', style: AppTextStyles.h3),
+                              Text(
+                                'WORKSPACE CONTROL',
+                                style: AppTextStyles.eyebrow,
+                              ),
+                              Text(
+                                'Welcome, ${user.fullName.split(' ')[0]}',
+                                style: AppTextStyles.h3,
+                              ),
                             ],
-                          )
+                          ),
                         ],
                       ),
                       const SizedBox(height: 16),
@@ -203,10 +235,35 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                         physics: const NeverScrollableScrollPhysics(),
                         childAspectRatio: 1.45,
                         children: [
-                          StatTile(label: 'Total Reports', value: totalReports.toString(), icon: Icons.assignment_outlined, accentColor: AppColors.primary, compact: true),
-                          StatTile(label: 'Unassigned', value: pending.toString(), icon: Icons.pending_actions_outlined, accentColor: AppColors.warning, compact: true),
-                          StatTile(label: 'Resolved', value: resolved.toString(), icon: Icons.check_circle_outline, accentColor: AppColors.success, compact: true),
-                          StatTile(label: 'Avg Response', value: '${_avgResolutionHours.toStringAsFixed(1)} hrs', icon: Icons.timer_outlined, accentColor: AppColors.info, compact: true),
+                          StatTile(
+                            label: 'Total Reports',
+                            value: totalReports.toString(),
+                            icon: Icons.assignment_outlined,
+                            accentColor: AppColors.primary,
+                            compact: true,
+                          ),
+                          StatTile(
+                            label: 'Unassigned',
+                            value: pending.toString(),
+                            icon: Icons.pending_actions_outlined,
+                            accentColor: AppColors.warning,
+                            compact: true,
+                          ),
+                          StatTile(
+                            label: 'Resolved',
+                            value: resolved.toString(),
+                            icon: Icons.check_circle_outline,
+                            accentColor: AppColors.success,
+                            compact: true,
+                          ),
+                          StatTile(
+                            label: 'Avg Response',
+                            value:
+                                '${_avgResolutionHours.toStringAsFixed(1)} hrs',
+                            icon: Icons.timer_outlined,
+                            accentColor: AppColors.info,
+                            compact: true,
+                          ),
                         ],
                       ),
 
@@ -223,7 +280,10 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                               height: 160,
                               child: totalReports == 0
                                   ? Center(
-                                      child: Text('No reports logged to display metrics', style: AppTextStyles.bodyMediumMuted),
+                                      child: Text(
+                                        'No reports logged to display metrics',
+                                        style: AppTextStyles.bodyMediumMuted,
+                                      ),
                                     )
                                   : PieChart(
                                       PieChartData(
@@ -232,24 +292,48 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                                         sections: [
                                           PieChartSectionData(
                                             value: pending.toDouble(),
-                                            title: pending > 0 ? '$pending' : '',
-                                            color: AppColors.getStatusColor('pending'),
+                                            title: pending > 0
+                                                ? '$pending'
+                                                : '',
+                                            color: AppColors.getStatusColor(
+                                              'pending',
+                                            ),
                                             radius: 46,
-                                            titleStyle: AppTextStyles.bodyMedium.copyWith(fontWeight: FontWeight.bold, color: Colors.white),
+                                            titleStyle: AppTextStyles.bodyMedium
+                                                .copyWith(
+                                                  fontWeight: FontWeight.bold,
+                                                  color: Colors.white,
+                                                ),
                                           ),
                                           PieChartSectionData(
                                             value: inProgress.toDouble(),
-                                            title: inProgress > 0 ? '$inProgress' : '',
-                                            color: AppColors.getStatusColor('in_progress'),
+                                            title: inProgress > 0
+                                                ? '$inProgress'
+                                                : '',
+                                            color: AppColors.getStatusColor(
+                                              'in_progress',
+                                            ),
                                             radius: 46,
-                                            titleStyle: AppTextStyles.bodyMedium.copyWith(fontWeight: FontWeight.bold, color: Colors.white),
+                                            titleStyle: AppTextStyles.bodyMedium
+                                                .copyWith(
+                                                  fontWeight: FontWeight.bold,
+                                                  color: Colors.white,
+                                                ),
                                           ),
                                           PieChartSectionData(
                                             value: resolved.toDouble(),
-                                            title: resolved > 0 ? '$resolved' : '',
-                                            color: AppColors.getStatusColor('resolved'),
+                                            title: resolved > 0
+                                                ? '$resolved'
+                                                : '',
+                                            color: AppColors.getStatusColor(
+                                              'resolved',
+                                            ),
                                             radius: 46,
-                                            titleStyle: AppTextStyles.bodyMedium.copyWith(fontWeight: FontWeight.bold, color: Colors.white),
+                                            titleStyle: AppTextStyles.bodyMedium
+                                                .copyWith(
+                                                  fontWeight: FontWeight.bold,
+                                                  color: Colors.white,
+                                                ),
                                           ),
                                         ],
                                       ),
@@ -260,11 +344,20 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                             Row(
                               mainAxisAlignment: MainAxisAlignment.spaceAround,
                               children: [
-                                _buildLegendDot(AppColors.getStatusColor('pending'), 'Pending'),
-                                _buildLegendDot(AppColors.getStatusColor('in_progress'), 'Progress'),
-                                _buildLegendDot(AppColors.getStatusColor('resolved'), 'Resolved'),
+                                _buildLegendDot(
+                                  AppColors.getStatusColor('pending'),
+                                  'Pending',
+                                ),
+                                _buildLegendDot(
+                                  AppColors.getStatusColor('in_progress'),
+                                  'Progress',
+                                ),
+                                _buildLegendDot(
+                                  AppColors.getStatusColor('resolved'),
+                                  'Resolved',
+                                ),
                               ],
-                            )
+                            ),
                           ],
                         ),
                       ),
@@ -279,7 +372,10 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text('DAILY SUBMISSIONS VOLUME (7 DAYS)', style: AppTextStyles.eyebrow),
+                            Text(
+                              'DAILY SUBMISSIONS VOLUME (7 DAYS)',
+                              style: AppTextStyles.eyebrow,
+                            ),
                             const SizedBox(height: 14),
                             SizedBox(
                               height: 150,
@@ -293,22 +389,47 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                                     bottomTitles: AxisTitles(
                                       sideTitles: SideTitles(
                                         showTitles: true,
-                                        getTitlesWidget: (double value, TitleMeta meta) {
-                                          const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-                                          return SideTitleWidget(
-                                            meta: meta,
-                                            child: Text(days[value.toInt() % 7], style: AppTextStyles.eyebrow.copyWith(fontSize: 9)),
-                                          );
-                                        },
+                                        getTitlesWidget:
+                                            (double value, TitleMeta meta) {
+                                              const days = [
+                                                'Mon',
+                                                'Tue',
+                                                'Wed',
+                                                'Thu',
+                                                'Fri',
+                                                'Sat',
+                                                'Sun',
+                                              ];
+                                              return SideTitleWidget(
+                                                meta: meta,
+                                                child: Text(
+                                                  days[value.toInt() % 7],
+                                                  style: AppTextStyles.eyebrow
+                                                      .copyWith(fontSize: 9),
+                                                ),
+                                              );
+                                            },
                                       ),
                                     ),
-                                    leftTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
-                                    rightTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
-                                    topTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+                                    leftTitles: const AxisTitles(
+                                      sideTitles: SideTitles(showTitles: false),
+                                    ),
+                                    rightTitles: const AxisTitles(
+                                      sideTitles: SideTitles(showTitles: false),
+                                    ),
+                                    topTitles: const AxisTitles(
+                                      sideTitles: SideTitles(showTitles: false),
+                                    ),
                                   ),
                                   borderData: FlBorderData(show: false),
                                   gridData: const FlGridData(show: false),
-                                  barGroups: List.generate(7, (index) => _buildBarGroup(index, _weeklyVolumes[index])),
+                                  barGroups: List.generate(
+                                    7,
+                                    (index) => _buildBarGroup(
+                                      index,
+                                      _weeklyVolumes[index],
+                                    ),
+                                  ),
                                 ),
                               ),
                             ),

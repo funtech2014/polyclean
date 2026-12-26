@@ -6,8 +6,12 @@ import '../models/schedule_model.dart';
 class ScheduleService {
   /// Streams all collection schedules.
   Stream<List<ScheduleModel>> streamSchedules() {
-    return supabase.from(DbTables.schedules).stream(primaryKey: ['id']).map((rows) {
-      return rows.map((row) => ScheduleModel.fromMap(row, row['id'] as String)).toList();
+    return supabase.from(DbTables.schedules).stream(primaryKey: ['id']).map((
+      rows,
+    ) {
+      return rows
+          .map((row) => ScheduleModel.fromMap(row, row['id'] as String))
+          .toList();
     });
   }
 
@@ -18,14 +22,19 @@ class ScheduleService {
         .stream(primaryKey: ['id'])
         .eq('zone', zone)
         .map((rows) {
-          return rows.map((row) => ScheduleModel.fromMap(row, row['id'] as String)).toList();
+          return rows
+              .map((row) => ScheduleModel.fromMap(row, row['id'] as String))
+              .toList();
         });
   }
 
   /// Adds a new collection schedule.
   Future<void> addSchedule(ScheduleModel schedule) async {
     try {
-      await supabase.from(DbTables.schedules).insert({'id': schedule.scheduleId, ...schedule.toMap()});
+      await supabase.from(DbTables.schedules).insert({
+        'id': schedule.scheduleId,
+        ...schedule.toMap(),
+      });
     } catch (e) {
       throw 'Failed to add schedule: ${e.toString()}';
     }
@@ -34,7 +43,10 @@ class ScheduleService {
   /// Updates an existing collection schedule.
   Future<void> updateSchedule(ScheduleModel schedule) async {
     try {
-      await supabase.from(DbTables.schedules).update(schedule.toMap()).eq('id', schedule.scheduleId);
+      await supabase
+          .from(DbTables.schedules)
+          .update(schedule.toMap())
+          .eq('id', schedule.scheduleId);
     } catch (e) {
       throw 'Failed to update schedule: ${e.toString()}';
     }
@@ -43,7 +55,10 @@ class ScheduleService {
   /// Enables or disables a schedule.
   Future<void> toggleActive(String scheduleId, bool isActive) async {
     try {
-      await supabase.from(DbTables.schedules).update({'isActive': isActive}).eq('id', scheduleId);
+      await supabase
+          .from(DbTables.schedules)
+          .update({'isActive': isActive})
+          .eq('id', scheduleId);
     } catch (e) {
       throw 'Failed to toggle schedule activity: ${e.toString()}';
     }

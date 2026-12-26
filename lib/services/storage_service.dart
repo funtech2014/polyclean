@@ -10,11 +10,9 @@ class StorageService {
   /// Uploads a file to the specified Storage path and returns its public URL.
   Future<String> uploadImage(File file, String path) async {
     try {
-      await supabase.storage.from(bucket).upload(
-            path,
-            file,
-            fileOptions: const FileOptions(upsert: true),
-          );
+      await supabase.storage
+          .from(bucket)
+          .upload(path, file, fileOptions: const FileOptions(upsert: true));
       return supabase.storage.from(bucket).getPublicUrl(path);
     } catch (e) {
       throw 'Failed to upload image: ${e.toString()}';

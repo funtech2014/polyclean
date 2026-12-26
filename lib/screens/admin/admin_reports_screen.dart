@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import '../../providers/report_provider.dart';
@@ -18,7 +18,8 @@ class AdminReportsScreen extends StatefulWidget {
 
 class _AdminReportsScreenState extends State<AdminReportsScreen> {
   final _searchController = TextEditingController();
-  String _selectedStatus = 'ALL'; // 'ALL', 'pending', 'in_progress', 'resolved', 'rejected'
+  String _selectedStatus =
+      'ALL'; // 'ALL', 'pending', 'in_progress', 'resolved', 'rejected'
 
   @override
   void dispose() {
@@ -45,7 +46,9 @@ class _AdminReportsScreenState extends State<AdminReportsScreen> {
               ),
               child: SafeArea(
                 child: SingleChildScrollView(
-                  padding: const EdgeInsets.all(AppSpacing.screenHorizontalPadding),
+                  padding: const EdgeInsets.all(
+                    AppSpacing.screenHorizontalPadding,
+                  ),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -54,7 +57,12 @@ class _AdminReportsScreenState extends State<AdminReportsScreen> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text('UPDATE REPORT', style: AppTextStyles.eyebrow.copyWith(color: AppColors.primary)),
+                          Text(
+                            'UPDATE REPORT',
+                            style: AppTextStyles.eyebrow.copyWith(
+                              color: AppColors.primary,
+                            ),
+                          ),
                           IconButton(
                             icon: const Icon(Icons.close, size: 20),
                             onPressed: () => Navigator.pop(context),
@@ -70,36 +78,44 @@ class _AdminReportsScreenState extends State<AdminReportsScreen> {
                       Wrap(
                         spacing: 8,
                         runSpacing: 8,
-                        children: ['pending', 'in_progress', 'resolved', 'rejected'].map((st) {
-                          final isSel = activeStatus == st;
-                          final col = AppColors.getStatusColor(st);
-                          final bg = AppColors.getStatusSurfaceColor(st);
+                        children:
+                            [
+                              'pending',
+                              'in_progress',
+                              'resolved',
+                              'rejected',
+                            ].map((st) {
+                              final isSel = activeStatus == st;
+                              final col = AppColors.getStatusColor(st);
+                              final bg = AppColors.getStatusSurfaceColor(st);
 
-                          return ChoiceChip(
-                            label: Text(
-                              st.replaceAll('_', ' ').toUpperCase(),
-                              style: TextStyle(
-                                fontSize: 10,
-                                fontWeight: FontWeight.bold,
-                                color: isSel ? Colors.white : col,
-                              ),
-                            ),
-                            selected: isSel,
-                            selectedColor: col,
-                            backgroundColor: bg,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(AppSpacing.chipRadius),
-                              side: BorderSide(color: col.withOpacity(0.3)),
-                            ),
-                            onSelected: (selected) {
-                              if (selected) {
-                                setSheetState(() {
-                                  activeStatus = st;
-                                });
-                              }
-                            },
-                          );
-                        }).toList(),
+                              return ChoiceChip(
+                                label: Text(
+                                  st.replaceAll('_', ' ').toUpperCase(),
+                                  style: TextStyle(
+                                    fontSize: 10,
+                                    fontWeight: FontWeight.bold,
+                                    color: isSel ? Colors.white : col,
+                                  ),
+                                ),
+                                selected: isSel,
+                                selectedColor: col,
+                                backgroundColor: bg,
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(
+                                    AppSpacing.chipRadius,
+                                  ),
+                                  side: BorderSide(color: col.withOpacity(0.3)),
+                                ),
+                                onSelected: (selected) {
+                                  if (selected) {
+                                    setSheetState(() {
+                                      activeStatus = st;
+                                    });
+                                  }
+                                },
+                              );
+                            }).toList(),
                       ),
                       const SizedBox(height: 18),
 
@@ -115,7 +131,8 @@ class _AdminReportsScreenState extends State<AdminReportsScreen> {
                       // Admin Note Input
                       AppTextField(
                         label: 'Internal/External Admin Action Note',
-                        hintText: 'Provide updates regarding trash cleaning status...',
+                        hintText:
+                            'Provide updates regarding trash cleaning status...',
                         controller: noteController,
                         maxLines: 2,
                         prefixIcon: Icons.rate_review_outlined,
@@ -133,16 +150,28 @@ class _AdminReportsScreenState extends State<AdminReportsScreen> {
                                 await reportProv.updateStatus(
                                   report.reportId,
                                   activeStatus,
-                                  assignedTo: crewController.text.trim().isNotEmpty ? crewController.text.trim() : null,
-                                  adminNote: noteController.text.trim().isNotEmpty ? noteController.text.trim() : null,
+                                  assignedTo:
+                                      crewController.text.trim().isNotEmpty
+                                      ? crewController.text.trim()
+                                      : null,
+                                  adminNote:
+                                      noteController.text.trim().isNotEmpty
+                                      ? noteController.text.trim()
+                                      : null,
                                 );
                                 if (context.mounted) {
                                   Navigator.pop(context); // Close bottom sheet
-                                  AppSnackbar.showSuccess(context, 'Report status updated successfully!');
+                                  AppSnackbar.showSuccess(
+                                    context,
+                                    'Report status updated successfully!',
+                                  );
                                 }
                               } catch (e) {
                                 if (context.mounted) {
-                                  AppSnackbar.showError(context, 'Update failed: $e');
+                                  AppSnackbar.showError(
+                                    context,
+                                    'Update failed: $e',
+                                  );
                                 }
                               }
                             },
@@ -182,7 +211,10 @@ class _AdminReportsScreenState extends State<AdminReportsScreen> {
           children: [
             // Search and Status Filters
             Container(
-              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.screenHorizontalPadding, vertical: 12),
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppSpacing.screenHorizontalPadding,
+                vertical: 12,
+              ),
               decoration: const BoxDecoration(
                 color: Colors.white,
                 boxShadow: AppSpacing.shadowTight,
@@ -195,7 +227,10 @@ class _AdminReportsScreenState extends State<AdminReportsScreen> {
                     onChanged: (_) => setState(() {}),
                     decoration: InputDecoration(
                       hintText: 'Search reports by title, reporter, or zone...',
-                      prefixIcon: const Icon(Icons.search, color: AppColors.muted),
+                      prefixIcon: const Icon(
+                        Icons.search,
+                        color: AppColors.muted,
+                      ),
                     ),
                   ),
                   const SizedBox(height: 10),
@@ -205,40 +240,51 @@ class _AdminReportsScreenState extends State<AdminReportsScreen> {
                     height: 30,
                     child: ListView(
                       scrollDirection: Axis.horizontal,
-                      children: ['ALL', 'pending', 'in_progress', 'resolved', 'rejected'].map((st) {
-                        final isSel = _selectedStatus == st;
-                        final col = st == 'ALL' ? AppColors.primary : AppColors.getStatusColor(st);
+                      children:
+                          [
+                            'ALL',
+                            'pending',
+                            'in_progress',
+                            'resolved',
+                            'rejected',
+                          ].map((st) {
+                            final isSel = _selectedStatus == st;
+                            final col = st == 'ALL'
+                                ? AppColors.primary
+                                : AppColors.getStatusColor(st);
 
-                        return Padding(
-                          padding: const EdgeInsets.only(right: 8),
-                          child: ChoiceChip(
-                            label: Text(
-                              st.replaceAll('_', ' ').toUpperCase(),
-                              style: TextStyle(
-                                fontSize: 10,
-                                fontWeight: FontWeight.bold,
-                                color: isSel ? Colors.white : col,
+                            return Padding(
+                              padding: const EdgeInsets.only(right: 8),
+                              child: ChoiceChip(
+                                label: Text(
+                                  st.replaceAll('_', ' ').toUpperCase(),
+                                  style: TextStyle(
+                                    fontSize: 10,
+                                    fontWeight: FontWeight.bold,
+                                    color: isSel ? Colors.white : col,
+                                  ),
+                                ),
+                                selected: isSel,
+                                selectedColor: col,
+                                backgroundColor: AppColors.background,
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(
+                                    AppSpacing.chipRadius,
+                                  ),
+                                  side: BorderSide(color: col.withOpacity(0.3)),
+                                ),
+                                onSelected: (selected) {
+                                  if (selected) {
+                                    setState(() {
+                                      _selectedStatus = st;
+                                    });
+                                  }
+                                },
                               ),
-                            ),
-                            selected: isSel,
-                            selectedColor: col,
-                            backgroundColor: AppColors.background,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(AppSpacing.chipRadius),
-                              side: BorderSide(color: col.withOpacity(0.3)),
-                            ),
-                            onSelected: (selected) {
-                              if (selected) {
-                                setState(() {
-                                  _selectedStatus = st;
-                                });
-                              }
-                            },
-                          ),
-                        );
-                      }).toList(),
+                            );
+                          }).toList(),
                     ),
-                  )
+                  ),
                 ],
               ),
             ),
@@ -252,7 +298,9 @@ class _AdminReportsScreenState extends State<AdminReportsScreen> {
                 builder: (context, snapshot) {
                   if (snapshot.connectionState == ConnectionState.waiting) {
                     return const Padding(
-                      padding: EdgeInsets.all(AppSpacing.screenHorizontalPadding),
+                      padding: EdgeInsets.all(
+                        AppSpacing.screenHorizontalPadding,
+                      ),
                       child: LoadingSkeleton(count: 4, height: 110),
                     );
                   }
@@ -272,7 +320,8 @@ class _AdminReportsScreenState extends State<AdminReportsScreen> {
                     return EmptyState(
                       icon: Icons.checklist_rtl_rounded,
                       headline: 'No Reports Found',
-                      description: 'There are currently no matching waste reports logged under this specific filter category.',
+                      description:
+                          'There are currently no matching waste reports logged under this specific filter category.',
                       actionText: 'Clear Query',
                       onActionTap: () {
                         setState(() {
@@ -285,18 +334,27 @@ class _AdminReportsScreenState extends State<AdminReportsScreen> {
 
                   return ListView.builder(
                     itemCount: filtered.length,
-                    padding: const EdgeInsets.all(AppSpacing.screenHorizontalPadding),
+                    padding: const EdgeInsets.all(
+                      AppSpacing.screenHorizontalPadding,
+                    ),
                     itemBuilder: (context, index) {
                       final report = filtered[index];
-                      final formattedDate = DateFormat('MMM dd, yyyy · hh:mm a').format(report.createdAt);
+                      final formattedDate = DateFormat(
+                        'MMM dd, yyyy · hh:mm a',
+                      ).format(report.createdAt);
 
-                      final priorityColor = report.priority.toLowerCase() == 'high'
+                      final priorityColor =
+                          report.priority.toLowerCase() == 'high'
                           ? AppColors.danger
-                          : (report.priority.toLowerCase() == 'medium' ? AppColors.warning : AppColors.muted);
+                          : (report.priority.toLowerCase() == 'medium'
+                                ? AppColors.warning
+                                : AppColors.muted);
                       final priorityBg = priorityColor.withOpacity(0.08);
 
                       return Padding(
-                        padding: const EdgeInsets.only(bottom: AppSpacing.cardVerticalGap),
+                        padding: const EdgeInsets.only(
+                          bottom: AppSpacing.cardVerticalGap,
+                        ),
                         child: AppCard(
                           status: report.status,
                           onTap: () => _showStatusUpdateSheet(report),
@@ -305,7 +363,8 @@ class _AdminReportsScreenState extends State<AdminReportsScreen> {
                             children: [
                               // 1. Header: Title and Priority Badge
                               Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Expanded(
@@ -322,11 +381,17 @@ class _AdminReportsScreenState extends State<AdminReportsScreen> {
                                   ),
                                   const SizedBox(width: 12),
                                   Container(
-                                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 8,
+                                      vertical: 4,
+                                    ),
                                     decoration: BoxDecoration(
                                       color: priorityBg,
                                       borderRadius: BorderRadius.circular(6),
-                                      border: Border.all(color: priorityColor.withOpacity(0.15), width: 1),
+                                      border: Border.all(
+                                        color: priorityColor.withOpacity(0.15),
+                                        width: 1,
+                                      ),
                                     ),
                                     child: Text(
                                       report.priority.toUpperCase(),
@@ -346,7 +411,8 @@ class _AdminReportsScreenState extends State<AdminReportsScreen> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   // Left side thumbnail/placeholder
-                                  if (report.imageUrl != null && report.imageUrl!.trim().isNotEmpty)
+                                  if (report.imageUrl != null &&
+                                      report.imageUrl!.trim().isNotEmpty)
                                     ClipRRect(
                                       borderRadius: BorderRadius.circular(10),
                                       child: Image.network(
@@ -358,11 +424,22 @@ class _AdminReportsScreenState extends State<AdminReportsScreen> {
                                           width: 72,
                                           height: 72,
                                           decoration: BoxDecoration(
-                                            color: AppColors.border.withOpacity(0.5),
-                                            borderRadius: BorderRadius.circular(10),
-                                            border: Border.all(color: AppColors.border, width: 1),
+                                            color: AppColors.border.withOpacity(
+                                              0.5,
+                                            ),
+                                            borderRadius: BorderRadius.circular(
+                                              10,
+                                            ),
+                                            border: Border.all(
+                                              color: AppColors.border,
+                                              width: 1,
+                                            ),
                                           ),
-                                          child: const Icon(Icons.broken_image_outlined, size: 24, color: AppColors.muted),
+                                          child: const Icon(
+                                            Icons.broken_image_outlined,
+                                            size: 24,
+                                            color: AppColors.muted,
+                                          ),
                                         ),
                                       ),
                                     )
@@ -373,20 +450,31 @@ class _AdminReportsScreenState extends State<AdminReportsScreen> {
                                       decoration: BoxDecoration(
                                         borderRadius: BorderRadius.circular(10),
                                         gradient: LinearGradient(
-                                          colors: [AppColors.border.withOpacity(0.3), AppColors.border.withOpacity(0.6)],
+                                          colors: [
+                                            AppColors.border.withOpacity(0.3),
+                                            AppColors.border.withOpacity(0.6),
+                                          ],
                                           begin: Alignment.topLeft,
                                           end: Alignment.bottomRight,
                                         ),
-                                        border: Border.all(color: AppColors.border, width: 1),
+                                        border: Border.all(
+                                          color: AppColors.border,
+                                          width: 1,
+                                        ),
                                       ),
-                                      child: const Icon(Icons.restore_from_trash_outlined, size: 28, color: AppColors.muted),
+                                      child: const Icon(
+                                        Icons.restore_from_trash_outlined,
+                                        size: 28,
+                                        color: AppColors.muted,
+                                      ),
                                     ),
                                   const SizedBox(width: 14),
 
                                   // Right side meta data column
                                   Expanded(
                                     child: Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
                                       children: [
                                         // Reporter row
                                         Row(
@@ -400,10 +488,13 @@ class _AdminReportsScreenState extends State<AdminReportsScreen> {
                                             Expanded(
                                               child: Text(
                                                 '${report.reporterName} (${report.reporterPhone})',
-                                                style: AppTextStyles.bodyMediumMuted.copyWith(
-                                                  fontSize: 11,
-                                                  fontWeight: FontWeight.bold,
-                                                ),
+                                                style: AppTextStyles
+                                                    .bodyMediumMuted
+                                                    .copyWith(
+                                                      fontSize: 11,
+                                                      fontWeight:
+                                                          FontWeight.bold,
+                                                    ),
                                                 maxLines: 1,
                                                 overflow: TextOverflow.ellipsis,
                                               ),
@@ -414,46 +505,77 @@ class _AdminReportsScreenState extends State<AdminReportsScreen> {
 
                                         // Location row
                                         Row(
-                                          crossAxisAlignment: CrossAxisAlignment.start,
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
                                           children: [
                                             const Padding(
-                                              padding: EdgeInsets.only(top: 1.0),
-                                              child: Icon(Icons.location_on_outlined, size: 12, color: AppColors.muted),
+                                              padding: EdgeInsets.only(
+                                                top: 1.0,
+                                              ),
+                                              child: Icon(
+                                                Icons.location_on_outlined,
+                                                size: 12,
+                                                color: AppColors.muted,
+                                              ),
                                             ),
                                             const SizedBox(width: 3),
                                             Expanded(
                                               child: Text(
                                                 report.locationName,
-                                                style: AppTextStyles.bodyMediumMuted.copyWith(fontSize: 12),
+                                                style: AppTextStyles
+                                                    .bodyMediumMuted
+                                                    .copyWith(fontSize: 12),
                                               ),
                                             ),
                                           ],
                                         ),
 
                                         // Crew Assignment Badge (Call to Action / Visual status indicator)
-                                        if (report.assignedTo != null && report.assignedTo!.trim().isNotEmpty)
+                                        if (report.assignedTo != null &&
+                                            report.assignedTo!
+                                                .trim()
+                                                .isNotEmpty)
                                           Container(
-                                            margin: const EdgeInsets.only(top: 8),
-                                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                                            margin: const EdgeInsets.only(
+                                              top: 8,
+                                            ),
+                                            padding: const EdgeInsets.symmetric(
+                                              horizontal: 8,
+                                              vertical: 4,
+                                            ),
                                             decoration: BoxDecoration(
-                                              color: AppColors.primary.withOpacity(0.06),
-                                              borderRadius: BorderRadius.circular(6),
-                                              border: Border.all(color: AppColors.primary.withOpacity(0.12), width: 1),
+                                              color: AppColors.primary
+                                                  .withOpacity(0.06),
+                                              borderRadius:
+                                                  BorderRadius.circular(6),
+                                              border: Border.all(
+                                                color: AppColors.primary
+                                                    .withOpacity(0.12),
+                                                width: 1,
+                                              ),
                                             ),
                                             child: Row(
                                               mainAxisSize: MainAxisSize.min,
                                               children: [
-                                                const Icon(Icons.engineering_outlined, size: 12, color: AppColors.primary),
+                                                const Icon(
+                                                  Icons.engineering_outlined,
+                                                  size: 12,
+                                                  color: AppColors.primary,
+                                                ),
                                                 const SizedBox(width: 4),
                                                 Flexible(
                                                   child: Text(
                                                     'Crew: ${report.assignedTo}',
-                                                    style: AppTextStyles.bodyMediumPrimary.copyWith(
-                                                      fontSize: 10,
-                                                      fontWeight: FontWeight.w800,
-                                                    ),
+                                                    style: AppTextStyles
+                                                        .bodyMediumPrimary
+                                                        .copyWith(
+                                                          fontSize: 10,
+                                                          fontWeight:
+                                                              FontWeight.w800,
+                                                        ),
                                                     maxLines: 1,
-                                                    overflow: TextOverflow.ellipsis,
+                                                    overflow:
+                                                        TextOverflow.ellipsis,
                                                   ),
                                                 ),
                                               ],
@@ -461,17 +583,32 @@ class _AdminReportsScreenState extends State<AdminReportsScreen> {
                                           )
                                         else
                                           Container(
-                                            margin: const EdgeInsets.only(top: 8),
-                                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                                            margin: const EdgeInsets.only(
+                                              top: 8,
+                                            ),
+                                            padding: const EdgeInsets.symmetric(
+                                              horizontal: 8,
+                                              vertical: 4,
+                                            ),
                                             decoration: BoxDecoration(
-                                              color: AppColors.warning.withOpacity(0.06),
-                                              borderRadius: BorderRadius.circular(6),
-                                              border: Border.all(color: AppColors.warning.withOpacity(0.12), width: 1),
+                                              color: AppColors.warning
+                                                  .withOpacity(0.06),
+                                              borderRadius:
+                                                  BorderRadius.circular(6),
+                                              border: Border.all(
+                                                color: AppColors.warning
+                                                    .withOpacity(0.12),
+                                                width: 1,
+                                              ),
                                             ),
                                             child: const Row(
                                               mainAxisSize: MainAxisSize.min,
                                               children: [
-                                                Icon(Icons.warning_amber_rounded, size: 12, color: AppColors.warning),
+                                                Icon(
+                                                  Icons.warning_amber_rounded,
+                                                  size: 12,
+                                                  color: AppColors.warning,
+                                                ),
                                                 SizedBox(width: 4),
                                                 Text(
                                                   'Unassigned · Tap to Assign',
@@ -495,15 +632,21 @@ class _AdminReportsScreenState extends State<AdminReportsScreen> {
 
                               // 3. Footer row: Date and StatusChip
                               Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
                                 children: [
                                   Row(
                                     children: [
-                                      const Icon(Icons.access_time_rounded, size: 12, color: AppColors.muted),
+                                      const Icon(
+                                        Icons.access_time_rounded,
+                                        size: 12,
+                                        color: AppColors.muted,
+                                      ),
                                       const SizedBox(width: 4),
                                       Text(
                                         formattedDate,
-                                        style: AppTextStyles.bodyMediumMuted.copyWith(fontSize: 11),
+                                        style: AppTextStyles.bodyMediumMuted
+                                            .copyWith(fontSize: 11),
                                       ),
                                     ],
                                   ),

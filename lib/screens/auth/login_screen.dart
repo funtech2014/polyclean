@@ -85,7 +85,8 @@ class _LoginScreenState extends State<LoginScreen> {
         _navigate(const AdminShell());
       } else {
         final prefs = await SharedPreferences.getInstance();
-        final onboardingCompleted = prefs.getBool('onboarding_completed') ?? false;
+        final onboardingCompleted =
+            prefs.getBool('onboarding_completed') ?? false;
 
         if (!mounted) return;
 
@@ -96,7 +97,8 @@ class _LoginScreenState extends State<LoginScreen> {
           // button spinner keeps showing) so we never flash a separate
           // loading screen before landing on onboarding or the home shell.
           setState(() => _isNavigating = true);
-          final permissions = await PermissionOnboardingScreen.resolvePendingPermissions();
+          final permissions =
+              await PermissionOnboardingScreen.resolvePendingPermissions();
           if (!mounted) return;
 
           if (permissions.pages.isEmpty) {
@@ -109,7 +111,9 @@ class _LoginScreenState extends State<LoginScreen> {
                   initialPermissions: permissions,
                   onOnboardingComplete: () {
                     Navigator.of(context).pushReplacement(
-                      MaterialPageRoute(builder: (context) => const UserShell()),
+                      MaterialPageRoute(
+                        builder: (context) => const UserShell(),
+                      ),
                     );
                   },
                 ),
@@ -134,7 +138,8 @@ class _LoginScreenState extends State<LoginScreen> {
 
     if (email.isEmpty) {
       setState(() {
-        _emailError = 'Enter your email above, then tap "Forgot password?" again';
+        _emailError =
+            'Enter your email above, then tap "Forgot password?" again';
       });
       return;
     }
@@ -187,14 +192,19 @@ class _LoginScreenState extends State<LoginScreen> {
             child: Container(
               width: 300,
               height: 300,
-              decoration: BoxDecoration(shape: BoxShape.circle, color: AppColors.primary.withOpacity(0.08)),
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: AppColors.primary.withOpacity(0.08),
+              ),
             ),
           ),
           SafeArea(
             child: LayoutBuilder(
               builder: (context, constraints) {
                 return SingleChildScrollView(
-                  padding: const EdgeInsets.symmetric(horizontal: AppSpacing.screenHorizontalPadding),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.screenHorizontalPadding,
+                  ),
                   child: ConstrainedBox(
                     constraints: BoxConstraints(
                       minHeight: constraints.maxHeight,
@@ -229,7 +239,9 @@ class _LoginScreenState extends State<LoginScreen> {
                                 const SizedBox(height: 12),
                                 Text(
                                   'PolyClean',
-                                  style: AppTextStyles.h2.copyWith(color: AppColors.primary),
+                                  style: AppTextStyles.h2.copyWith(
+                                    color: AppColors.primary,
+                                  ),
                                 ),
                                 const SizedBox(height: 4),
                                 Text(
@@ -240,10 +252,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             ),
                           ),
                           const SizedBox(height: 32),
-                          Text(
-                            'Welcome back',
-                            style: AppTextStyles.h1,
-                          ),
+                          Text('Welcome back', style: AppTextStyles.h1),
                           const SizedBox(height: 4),
                           Text(
                             'Sign in to report waste and keep Federal Polytechnic Ede clean.',
@@ -256,7 +265,9 @@ class _LoginScreenState extends State<LoginScreen> {
                             padding: const EdgeInsets.all(AppSpacing.lg20),
                             decoration: BoxDecoration(
                               color: AppColors.surface,
-                              borderRadius: BorderRadius.circular(AppSpacing.cardRadius),
+                              borderRadius: BorderRadius.circular(
+                                AppSpacing.cardRadius,
+                              ),
                               border: Border.all(color: AppColors.border),
                               boxShadow: AppSpacing.shadowCard,
                             ),
@@ -277,7 +288,9 @@ class _LoginScreenState extends State<LoginScreen> {
                                   controller: _passwordController,
                                   isObscure: _isPasswordObscure,
                                   prefixIcon: Icons.lock_outlined,
-                                  suffixIcon: _isPasswordObscure ? Icons.visibility_off_outlined : Icons.visibility_outlined,
+                                  suffixIcon: _isPasswordObscure
+                                      ? Icons.visibility_off_outlined
+                                      : Icons.visibility_outlined,
                                   onSuffixTap: () {
                                     setState(() {
                                       _isPasswordObscure = !_isPasswordObscure;
@@ -288,10 +301,17 @@ class _LoginScreenState extends State<LoginScreen> {
                                 Align(
                                   alignment: Alignment.centerRight,
                                   child: TextButton(
-                                    onPressed: _isSendingResetLink ? null : _handleForgotPassword,
+                                    onPressed: _isSendingResetLink
+                                        ? null
+                                        : _handleForgotPassword,
                                     child: Text(
-                                      _isSendingResetLink ? 'Sending reset link...' : 'Forgot password?',
-                                      style: AppTextStyles.bodyMediumPrimary.copyWith(fontWeight: FontWeight.w600),
+                                      _isSendingResetLink
+                                          ? 'Sending reset link...'
+                                          : 'Forgot password?',
+                                      style: AppTextStyles.bodyMediumPrimary
+                                          .copyWith(
+                                            fontWeight: FontWeight.w600,
+                                          ),
                                     ),
                                   ),
                                 ),
@@ -299,7 +319,8 @@ class _LoginScreenState extends State<LoginScreen> {
                                 PrimaryButton(
                                   text: 'Sign In',
                                   onPressed: _validateAndSubmit,
-                                  isLoading: authProvider.isLoading || _isNavigating,
+                                  isLoading:
+                                      authProvider.isLoading || _isNavigating,
                                   icon: Icons.login,
                                 ),
                               ],
@@ -313,26 +334,53 @@ class _LoginScreenState extends State<LoginScreen> {
                               onPressed: () {
                                 Navigator.of(context).push(
                                   PageRouteBuilder(
-                                    pageBuilder: (context, animation, secondaryAnimation) => const RegisterScreen(),
-                                    transitionsBuilder: (context, animation, secondaryAnimation, child) {
-                                      final slide = Tween<Offset>(
-                                        begin: const Offset(1, 0),
-                                        end: Offset.zero,
-                                      ).animate(CurvedAnimation(parent: animation, curve: Curves.easeInOutCubic));
-                                      return SlideTransition(position: slide, child: child);
-                                    },
-                                    transitionDuration: const Duration(milliseconds: 350),
+                                    pageBuilder:
+                                        (
+                                          context,
+                                          animation,
+                                          secondaryAnimation,
+                                        ) => const RegisterScreen(),
+                                    transitionsBuilder:
+                                        (
+                                          context,
+                                          animation,
+                                          secondaryAnimation,
+                                          child,
+                                        ) {
+                                          final slide =
+                                              Tween<Offset>(
+                                                begin: const Offset(1, 0),
+                                                end: Offset.zero,
+                                              ).animate(
+                                                CurvedAnimation(
+                                                  parent: animation,
+                                                  curve: Curves.easeInOutCubic,
+                                                ),
+                                              );
+                                          return SlideTransition(
+                                            position: slide,
+                                            child: child,
+                                          );
+                                        },
+                                    transitionDuration: const Duration(
+                                      milliseconds: 350,
+                                    ),
                                   ),
                                 );
                               },
                               child: RichText(
                                 text: TextSpan(
                                   text: "Don't have an account? ",
-                                  style: AppTextStyles.bodyMedium.copyWith(color: AppColors.body),
+                                  style: AppTextStyles.bodyMedium.copyWith(
+                                    color: AppColors.body,
+                                  ),
                                   children: [
                                     TextSpan(
                                       text: 'Sign Up',
-                                      style: AppTextStyles.bodyMediumPrimary.copyWith(fontWeight: FontWeight.bold),
+                                      style: AppTextStyles.bodyMediumPrimary
+                                          .copyWith(
+                                            fontWeight: FontWeight.bold,
+                                          ),
                                     ),
                                   ],
                                 ),

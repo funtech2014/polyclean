@@ -25,17 +25,20 @@ class PrimaryButton extends StatelessWidget {
       height: 52,
       child: ElevatedButton(
         onPressed: (isLoading || onPressed == null) ? null : onPressed,
-        style: ElevatedButton.styleFrom(
-          backgroundColor: AppColors.primary,
-          disabledBackgroundColor: AppColors.primary.withOpacity(0.5),
-          foregroundColor: Colors.white,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(AppSpacing.buttonRadius),
-          ),
-          elevation: 0,
-        ).copyWith(
-          overlayColor: WidgetStateProperty.all(AppColors.primaryPressed.withOpacity(0.15)),
-        ),
+        style:
+            ElevatedButton.styleFrom(
+              backgroundColor: AppColors.primary,
+              disabledBackgroundColor: AppColors.primary.withOpacity(0.5),
+              foregroundColor: Colors.white,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(AppSpacing.buttonRadius),
+              ),
+              elevation: 0,
+            ).copyWith(
+              overlayColor: WidgetStateProperty.all(
+                AppColors.primaryPressed.withOpacity(0.15),
+              ),
+            ),
         child: isLoading
             ? const SizedBox(
                 width: 22,
@@ -98,7 +101,12 @@ class SecondaryButton extends StatelessWidget {
         onPressed: onPressed,
         style: OutlinedButton.styleFrom(
           backgroundColor: AppColors.surface,
-          side: BorderSide(color: isDestructive ? themeColor.withOpacity(0.4) : AppColors.border, width: 1.5),
+          side: BorderSide(
+            color: isDestructive
+                ? themeColor.withOpacity(0.4)
+                : AppColors.border,
+            width: 1.5,
+          ),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(AppSpacing.buttonRadius),
           ),

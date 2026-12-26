@@ -53,7 +53,9 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     if (user != null) {
       final nameParts = user.fullName.trim().split(RegExp(r'\s+'));
       final firstName = nameParts.isNotEmpty ? nameParts[0] : '';
-      final lastName = nameParts.length > 1 ? nameParts.sublist(1).join(' ') : '';
+      final lastName = nameParts.length > 1
+          ? nameParts.sublist(1).join(' ')
+          : '';
 
       _firstNameController = TextEditingController(text: firstName);
       _lastNameController = TextEditingController(text: lastName);
@@ -109,12 +111,21 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
         }
 
         final storagePath = 'profiles/${user.uid}.jpg';
-        final downloadUrl = await _storageService.uploadImage(_imageFile!, storagePath);
+        final downloadUrl = await _storageService.uploadImage(
+          _imageFile!,
+          storagePath,
+        );
 
         if (mounted) {
-          final authProvider = Provider.of<AuthProvider>(context, listen: false);
+          final authProvider = Provider.of<AuthProvider>(
+            context,
+            listen: false,
+          );
           await authProvider.updateProfilePhoto(downloadUrl);
-          AppSnackbar.showSuccess(context, 'Profile picture updated successfully!');
+          AppSnackbar.showSuccess(
+            context,
+            'Profile picture updated successfully!',
+          );
         }
       }
     } catch (e) {
@@ -140,10 +151,17 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
             children: [
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 12.0),
-                child: Text('SELECT PROFILE IMAGE', style: AppTextStyles.eyebrow),
+                child: Text(
+                  'SELECT PROFILE IMAGE',
+                  style: AppTextStyles.eyebrow,
+                ),
               ),
               ListTile(
-                leading: const Icon(Icons.camera_alt_outlined, color: AppColors.primary, size: 20),
+                leading: const Icon(
+                  Icons.camera_alt_outlined,
+                  color: AppColors.primary,
+                  size: 20,
+                ),
                 title: Text('Take Photo', style: AppTextStyles.bodyMedium),
                 onTap: () {
                   Navigator.pop(context);
@@ -151,8 +169,15 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                 },
               ),
               ListTile(
-                leading: const Icon(Icons.photo_library_outlined, color: AppColors.primary, size: 20),
-                title: Text('Choose from Gallery', style: AppTextStyles.bodyMedium),
+                leading: const Icon(
+                  Icons.photo_library_outlined,
+                  color: AppColors.primary,
+                  size: 20,
+                ),
+                title: Text(
+                  'Choose from Gallery',
+                  style: AppTextStyles.bodyMedium,
+                ),
                 onTap: () {
                   Navigator.pop(context);
                   _pickAndUploadImage(ImageSource.gallery);
@@ -195,7 +220,10 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       );
 
       if (mounted) {
-        AppSnackbar.showSuccess(context, 'Profile details updated successfully!');
+        AppSnackbar.showSuccess(
+          context,
+          'Profile details updated successfully!',
+        );
         Navigator.pop(context);
       }
     } catch (e) {
@@ -216,9 +244,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     final user = Provider.of<AuthProvider>(context, listen: false).currentUser;
 
     if (user == null) {
-      return const Scaffold(
-        body: Center(child: CircularProgressIndicator()),
-      );
+      return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
 
     return Scaffold(
@@ -264,7 +290,9 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                               child: const Center(
                                 child: CircularProgressIndicator(
                                   strokeWidth: 2.5,
-                                  valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                                  valueColor: AlwaysStoppedAnimation<Color>(
+                                    Colors.white,
+                                  ),
                                 ),
                               ),
                             ),
@@ -279,7 +307,10 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                               decoration: BoxDecoration(
                                 color: AppColors.primary,
                                 shape: BoxShape.circle,
-                                border: Border.all(color: Colors.white, width: 2),
+                                border: Border.all(
+                                  color: Colors.white,
+                                  width: 2,
+                                ),
                               ),
                               child: const Icon(
                                 Icons.camera_alt,
@@ -348,25 +379,40 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                   children: [
                     Text(
                       'EMAIL ADDRESS',
-                      style: AppTextStyles.eyebrow.copyWith(color: AppColors.muted),
+                      style: AppTextStyles.eyebrow.copyWith(
+                        color: AppColors.muted,
+                      ),
                     ),
                     const SizedBox(height: 4),
                     TextFormField(
                       controller: _emailController,
                       readOnly: true,
-                      style: AppTextStyles.bodyLarge.copyWith(color: AppColors.muted),
+                      style: AppTextStyles.bodyLarge.copyWith(
+                        color: AppColors.muted,
+                      ),
                       decoration: InputDecoration(
                         isDense: true,
-                        contentPadding: const EdgeInsets.symmetric(vertical: 10, horizontal: 12),
-                        prefixIcon: const Icon(Icons.email_outlined, color: AppColors.muted, size: 20),
+                        contentPadding: const EdgeInsets.symmetric(
+                          vertical: 10,
+                          horizontal: 12,
+                        ),
+                        prefixIcon: const Icon(
+                          Icons.email_outlined,
+                          color: AppColors.muted,
+                          size: 20,
+                        ),
                         filled: true,
                         fillColor: AppColors.background,
                         enabledBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(AppSpacing.buttonRadius),
+                          borderRadius: BorderRadius.circular(
+                            AppSpacing.buttonRadius,
+                          ),
                           borderSide: const BorderSide(color: AppColors.border),
                         ),
                         focusedBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(AppSpacing.buttonRadius),
+                          borderRadius: BorderRadius.circular(
+                            AppSpacing.buttonRadius,
+                          ),
                           borderSide: const BorderSide(color: AppColors.border),
                         ),
                       ),
@@ -381,14 +427,22 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                   value: _selectedGender,
                   hintText: 'Select Gender',
                   items: _genders
-                      .map((g) => AppDropdownItem<String>(value: g, icon: Icons.wc_rounded, label: g))
+                      .map(
+                        (g) => AppDropdownItem<String>(
+                          value: g,
+                          icon: Icons.wc_rounded,
+                          label: g,
+                        ),
+                      )
                       .toList(),
                   onChanged: (val) {
                     setState(() {
                       _selectedGender = val;
                     });
                   },
-                  validator: (val) => (val == null || val.isEmpty) ? 'Please select Gender' : null,
+                  validator: (val) => (val == null || val.isEmpty)
+                      ? 'Please select Gender'
+                      : null,
                 ),
                 const SizedBox(height: 8),
 
@@ -398,14 +452,22 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                   value: _selectedDepartment,
                   hintText: 'Select Department',
                   items: _departments
-                      .map((d) => AppDropdownItem<String>(value: d, icon: Icons.school_outlined, label: d))
+                      .map(
+                        (d) => AppDropdownItem<String>(
+                          value: d,
+                          icon: Icons.school_outlined,
+                          label: d,
+                        ),
+                      )
                       .toList(),
                   onChanged: (val) {
                     setState(() {
                       _selectedDepartment = val;
                     });
                   },
-                  validator: (val) => (val == null || val.isEmpty) ? 'Please select Department' : null,
+                  validator: (val) => (val == null || val.isEmpty)
+                      ? 'Please select Department'
+                      : null,
                 ),
 
                 const SizedBox(height: 24),

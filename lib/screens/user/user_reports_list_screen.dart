@@ -20,7 +20,8 @@ class UserReportsListScreen extends StatefulWidget {
 
 class _UserReportsListScreenState extends State<UserReportsListScreen> {
   final _searchController = TextEditingController();
-  String _selectedStatus = 'ALL'; // 'ALL', 'pending', 'in_progress', 'resolved', 'rejected'
+  String _selectedStatus =
+      'ALL'; // 'ALL', 'pending', 'in_progress', 'resolved', 'rejected'
   String _searchQuery = '';
 
   @override
@@ -53,11 +54,7 @@ class _UserReportsListScreenState extends State<UserReportsListScreen> {
     final user = authProvider.currentUser;
 
     if (user == null) {
-      return const Scaffold(
-        body: Center(
-          child: CircularProgressIndicator(),
-        ),
-      );
+      return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
 
     final reportProvider = Provider.of<ReportProvider>(context, listen: false);
@@ -89,12 +86,15 @@ class _UserReportsListScreenState extends State<UserReportsListScreen> {
                 child: EmptyState(
                   icon: Icons.assignment_outlined,
                   headline: 'No reports yet',
-                  description: 'When you spot waste on campus, report it here to alert the teams.',
+                  description:
+                      'When you spot waste on campus, report it here to alert the teams.',
                   actionText: 'Report Now',
                   onActionTap: () {
                     Navigator.pop(context); // Go back to Home Shell
                     // Locate and switch tab on the active UserShell
-                    context.findAncestorStateOfType<UserShellState>()?.setTab(1);
+                    context.findAncestorStateOfType<UserShellState>()?.setTab(
+                      1,
+                    );
                   },
                 ),
               );
@@ -102,10 +102,22 @@ class _UserReportsListScreenState extends State<UserReportsListScreen> {
 
             // Dynamic count aggregates
             final int countAll = allReports.length;
-            final int countPending = allReports.where((r) => r.status.toLowerCase() == 'pending').length;
-            final int countInProgress = allReports.where((r) => r.status.toLowerCase() == 'in_progress' || r.status.toLowerCase() == 'in progress').length;
-            final int countResolved = allReports.where((r) => r.status.toLowerCase() == 'resolved').length;
-            final int countRejected = allReports.where((r) => r.status.toLowerCase() == 'rejected').length;
+            final int countPending = allReports
+                .where((r) => r.status.toLowerCase() == 'pending')
+                .length;
+            final int countInProgress = allReports
+                .where(
+                  (r) =>
+                      r.status.toLowerCase() == 'in_progress' ||
+                      r.status.toLowerCase() == 'in progress',
+                )
+                .length;
+            final int countResolved = allReports
+                .where((r) => r.status.toLowerCase() == 'resolved')
+                .length;
+            final int countRejected = allReports
+                .where((r) => r.status.toLowerCase() == 'rejected')
+                .length;
 
             // Apply filters
             final filteredReports = allReports.where((report) {
@@ -113,7 +125,8 @@ class _UserReportsListScreenState extends State<UserReportsListScreen> {
               if (_selectedStatus != 'ALL') {
                 final reportStatus = report.status.toLowerCase();
                 if (_selectedStatus == 'in_progress') {
-                  if (reportStatus != 'in_progress' && reportStatus != 'in progress') {
+                  if (reportStatus != 'in_progress' &&
+                      reportStatus != 'in progress') {
                     return false;
                   }
                 } else if (reportStatus != _selectedStatus.toLowerCase()) {
@@ -157,11 +170,18 @@ class _UserReportsListScreenState extends State<UserReportsListScreen> {
                         controller: _searchController,
                         style: AppTextStyles.bodyLarge,
                         decoration: InputDecoration(
-                          hintText: 'Search by title, details or campus spot...',
-                          prefixIcon: const Icon(Icons.search, color: AppColors.muted),
+                          hintText:
+                              'Search by title, details or campus spot...',
+                          prefixIcon: const Icon(
+                            Icons.search,
+                            color: AppColors.muted,
+                          ),
                           suffixIcon: _searchQuery.isNotEmpty
                               ? IconButton(
-                                  icon: const Icon(Icons.cancel_rounded, color: AppColors.muted),
+                                  icon: const Icon(
+                                    Icons.cancel_rounded,
+                                    color: AppColors.muted,
+                                  ),
                                   onPressed: () {
                                     _searchController.clear();
                                   },
@@ -178,11 +198,31 @@ class _UserReportsListScreenState extends State<UserReportsListScreen> {
                           scrollDirection: Axis.horizontal,
                           physics: const BouncingScrollPhysics(),
                           children: [
-                            _buildFilterChip('ALL', countAll, AppColors.primary),
-                            _buildFilterChip('pending', countPending, AppColors.warning),
-                            _buildFilterChip('in_progress', countInProgress, AppColors.info),
-                            _buildFilterChip('resolved', countResolved, AppColors.success),
-                            _buildFilterChip('rejected', countRejected, AppColors.danger),
+                            _buildFilterChip(
+                              'ALL',
+                              countAll,
+                              AppColors.primary,
+                            ),
+                            _buildFilterChip(
+                              'pending',
+                              countPending,
+                              AppColors.warning,
+                            ),
+                            _buildFilterChip(
+                              'in_progress',
+                              countInProgress,
+                              AppColors.info,
+                            ),
+                            _buildFilterChip(
+                              'resolved',
+                              countResolved,
+                              AppColors.success,
+                            ),
+                            _buildFilterChip(
+                              'rejected',
+                              countRejected,
+                              AppColors.danger,
+                            ),
                           ],
                         ),
                       ),
@@ -198,7 +238,8 @@ class _UserReportsListScreenState extends State<UserReportsListScreen> {
                           child: EmptyState(
                             icon: Icons.search_off_rounded,
                             headline: 'No matching reports',
-                            description: 'No reports found for the selected status or search query.',
+                            description:
+                                'No reports found for the selected status or search query.',
                             actionText: 'Clear Filters',
                             onActionTap: _clearFilters,
                             compact: true,
@@ -213,81 +254,112 @@ class _UserReportsListScreenState extends State<UserReportsListScreen> {
                           itemCount: filteredReports.length,
                           itemBuilder: (context, index) {
                             final report = filteredReports[index];
-                            final formattedDate = DateFormat('MMM dd, yyyy · hh:mm a').format(report.createdAt);
+                            final formattedDate = DateFormat(
+                              'MMM dd, yyyy · hh:mm a',
+                            ).format(report.createdAt);
 
                             return Padding(
-                              padding: const EdgeInsets.only(bottom: AppSpacing.cardVerticalGap),
+                              padding: const EdgeInsets.only(
+                                bottom: AppSpacing.cardVerticalGap,
+                              ),
                               child: AppCard(
                                 status: report.status,
                                 onTap: () {
                                   Navigator.of(context).push(
                                     MaterialPageRoute(
-                                      builder: (context) => UserReportDetailScreen(reportId: report.reportId),
+                                      builder: (context) =>
+                                          UserReportDetailScreen(
+                                            reportId: report.reportId,
+                                          ),
                                     ),
                                   );
                                 },
                                 child: Row(
                                   children: [
-                                    if (report.imageUrl != null && report.imageUrl!.trim().isNotEmpty) ...[
+                                    if (report.imageUrl != null &&
+                                        report.imageUrl!.trim().isNotEmpty) ...[
                                       ClipRRect(
-                                        borderRadius: BorderRadius.circular(AppSpacing.iconBadgeRadius),
+                                        borderRadius: BorderRadius.circular(
+                                          AppSpacing.iconBadgeRadius,
+                                        ),
                                         child: Image.network(
                                           report.imageUrl!,
                                           width: 58,
                                           height: 58,
                                           fit: BoxFit.cover,
-                                          errorBuilder: (context, error, stackTrace) => Container(
-                                            width: 58,
-                                            height: 58,
-                                            color: AppColors.surfaceAlt,
-                                            child: const Icon(Icons.broken_image_outlined, size: 20, color: AppColors.muted),
-                                          ),
+                                          errorBuilder:
+                                              (
+                                                context,
+                                                error,
+                                                stackTrace,
+                                              ) => Container(
+                                                width: 58,
+                                                height: 58,
+                                                color: AppColors.surfaceAlt,
+                                                child: const Icon(
+                                                  Icons.broken_image_outlined,
+                                                  size: 20,
+                                                  color: AppColors.muted,
+                                                ),
+                                              ),
                                         ),
                                       ),
                                       const SizedBox(width: 12),
                                     ],
                                     Expanded(
                                       child: Column(
-                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
                                         children: [
                                           Row(
-                                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
                                             children: [
                                               Expanded(
                                                 child: Text(
                                                   report.title,
-                                                  style: AppTextStyles.bodyLarge.copyWith(
-                                                    fontWeight: FontWeight.bold,
-                                                    color: AppColors.ink,
-                                                  ),
+                                                  style: AppTextStyles.bodyLarge
+                                                      .copyWith(
+                                                        fontWeight:
+                                                            FontWeight.bold,
+                                                        color: AppColors.ink,
+                                                      ),
                                                   maxLines: 1,
-                                                  overflow: TextOverflow.ellipsis,
+                                                  overflow:
+                                                      TextOverflow.ellipsis,
                                                 ),
                                               ),
                                               const SizedBox(width: 6),
-                                              PriorityChip(priority: report.priority),
+                                              PriorityChip(
+                                                priority: report.priority,
+                                              ),
                                             ],
                                           ),
                                           const SizedBox(height: 3),
                                           Text(
                                             report.description,
-                                            style: AppTextStyles.bodyMediumMuted,
+                                            style:
+                                                AppTextStyles.bodyMediumMuted,
                                             maxLines: 1,
                                             overflow: TextOverflow.ellipsis,
                                           ),
                                           const SizedBox(height: 8),
                                           Row(
-                                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
                                             children: [
                                               Text(
                                                 formattedDate,
-                                                style: AppTextStyles.bodyMediumMuted.copyWith(
-                                                  fontSize: AppColors.sizeEyebrow,
-                                                ),
+                                                style: AppTextStyles
+                                                    .bodyMediumMuted
+                                                    .copyWith(
+                                                      fontSize:
+                                                          AppColors.sizeEyebrow,
+                                                    ),
                                               ),
                                               StatusChip(status: report.status),
                                             ],
-                                          )
+                                          ),
                                         ],
                                       ),
                                     ),
@@ -308,7 +380,9 @@ class _UserReportsListScreenState extends State<UserReportsListScreen> {
 
   Widget _buildFilterChip(String statusKey, int count, Color statusColor) {
     final isSelected = _selectedStatus == statusKey;
-    final label = statusKey == 'ALL' ? 'ALL' : statusKey.replaceAll('_', ' ').toUpperCase();
+    final label = statusKey == 'ALL'
+        ? 'ALL'
+        : statusKey.replaceAll('_', ' ').toUpperCase();
 
     return Padding(
       padding: const EdgeInsets.only(right: 8.0),
@@ -327,7 +401,9 @@ class _UserReportsListScreenState extends State<UserReportsListScreen> {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppSpacing.chipRadius),
           side: BorderSide(
-            color: isSelected ? Colors.transparent : statusColor.withOpacity(0.3),
+            color: isSelected
+                ? Colors.transparent
+                : statusColor.withOpacity(0.3),
             width: 1,
           ),
         ),

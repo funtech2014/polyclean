@@ -177,7 +177,9 @@ class SectionHeader extends StatelessWidget {
             Expanded(
               child: Text(
                 title,
-                style: AppTextStyles.subhead.copyWith(fontWeight: FontWeight.w700),
+                style: AppTextStyles.subhead.copyWith(
+                  fontWeight: FontWeight.w700,
+                ),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
               ),
@@ -191,7 +193,10 @@ class SectionHeader extends StatelessWidget {
                   onTap: onActionTap,
                   borderRadius: BorderRadius.circular(AppSpacing.chipRadius),
                   child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 5,
+                    ),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
@@ -246,7 +251,11 @@ class EmptyState extends StatelessWidget {
 
     return Container(
       width: double.infinity,
-      margin: compact ? EdgeInsets.zero : const EdgeInsets.symmetric(horizontal: AppSpacing.screenHorizontalPadding),
+      margin: compact
+          ? EdgeInsets.zero
+          : const EdgeInsets.symmetric(
+              horizontal: AppSpacing.screenHorizontalPadding,
+            ),
       padding: EdgeInsets.symmetric(horizontal: 16, vertical: vertPadding),
       decoration: BoxDecoration(
         color: AppColors.surface,
@@ -279,13 +288,20 @@ class EmptyState extends StatelessWidget {
             const SizedBox(height: 12),
             Text(
               headline,
-              style: compact ? AppTextStyles.bodyLarge.copyWith(fontWeight: FontWeight.bold, color: AppColors.ink) : AppTextStyles.h3,
+              style: compact
+                  ? AppTextStyles.bodyLarge.copyWith(
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.ink,
+                    )
+                  : AppTextStyles.h3,
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 4),
             Text(
               description,
-              style: compact ? AppTextStyles.bodyMediumMuted.copyWith(fontSize: 12) : AppTextStyles.bodyMediumMuted,
+              style: compact
+                  ? AppTextStyles.bodyMediumMuted.copyWith(fontSize: 12)
+                  : AppTextStyles.bodyMediumMuted,
               textAlign: TextAlign.center,
             ),
             if (actionText != null && onActionTap != null) ...[
@@ -293,12 +309,9 @@ class EmptyState extends StatelessWidget {
               SizedBox(
                 width: compact ? 140 : 180,
                 height: compact ? 38 : null,
-                child: PrimaryButton(
-                  text: actionText!,
-                  onPressed: onActionTap,
-                ),
+                child: PrimaryButton(text: actionText!, onPressed: onActionTap),
               ),
-            ]
+            ],
           ],
         ),
       ),
@@ -311,11 +324,7 @@ class LoadingSkeleton extends StatelessWidget {
   final int count;
   final double height;
 
-  const LoadingSkeleton({
-    super.key,
-    this.count = 3,
-    this.height = 100,
-  });
+  const LoadingSkeleton({super.key, this.count = 3, this.height = 100});
 
   @override
   Widget build(BuildContext context) {
@@ -390,10 +399,8 @@ class StatTile extends StatelessWidget {
           SizedBox(height: compact ? 10 : 14),
           Text(
             value,
-            style: (compact ? AppTextStyles.h3 : AppTextStyles.statNumber).copyWith(
-              color: AppColors.ink,
-              fontWeight: FontWeight.w800,
-            ),
+            style: (compact ? AppTextStyles.h3 : AppTextStyles.statNumber)
+                .copyWith(color: AppColors.ink, fontWeight: FontWeight.w800),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
           ),
@@ -401,7 +408,10 @@ class StatTile extends StatelessWidget {
           Text(
             label,
             style: compact
-                ? AppTextStyles.eyebrow.copyWith(fontWeight: FontWeight.w600, height: 1.2)
+                ? AppTextStyles.eyebrow.copyWith(
+                    fontWeight: FontWeight.w600,
+                    height: 1.2,
+                  )
                 : AppTextStyles.bodyMediumMuted,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
@@ -436,11 +446,15 @@ class SettingsTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = isDestructive ? AppColors.danger : (iconColor ?? AppColors.primary);
+    final color = isDestructive
+        ? AppColors.danger
+        : (iconColor ?? AppColors.primary);
     return ListTile(
       onTap: onTap,
       contentPadding: EdgeInsets.zero,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppSpacing.tileRadius)),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AppSpacing.tileRadius),
+      ),
       leading: Container(
         padding: const EdgeInsets.all(9),
         decoration: BoxDecoration(
@@ -459,8 +473,12 @@ class SettingsTile extends StatelessWidget {
       subtitle: subtitle != null
           ? Text(subtitle!, style: AppTextStyles.bodyMediumMuted)
           : null,
-      trailing: trailing ??
-          Icon(Icons.chevron_right_rounded, color: AppColors.muted.withOpacity(0.7)),
+      trailing:
+          trailing ??
+          Icon(
+            Icons.chevron_right_rounded,
+            color: AppColors.muted.withOpacity(0.7),
+          ),
     );
   }
 }
@@ -566,16 +584,29 @@ class BinGridTile extends StatelessWidget {
                           padding: const EdgeInsets.all(8),
                           decoration: BoxDecoration(
                             color: accent.withOpacity(0.12),
-                            borderRadius: BorderRadius.circular(AppSpacing.iconBadgeRadius),
+                            borderRadius: BorderRadius.circular(
+                              AppSpacing.iconBadgeRadius,
+                            ),
                           ),
-                          child: Icon(Icons.delete_rounded, color: accent, size: 18),
+                          child: Icon(
+                            Icons.delete_rounded,
+                            color: accent,
+                            size: 18,
+                          ),
                         ),
                         const Spacer(),
                         Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 4,
+                          ),
                           decoration: BoxDecoration(
-                            color: AppColors.getFillLevelSurfaceColor(fillLevel),
-                            borderRadius: BorderRadius.circular(AppSpacing.chipRadius),
+                            color: AppColors.getFillLevelSurfaceColor(
+                              fillLevel,
+                            ),
+                            borderRadius: BorderRadius.circular(
+                              AppSpacing.chipRadius,
+                            ),
                           ),
                           child: Text(
                             isFull ? 'FULL' : 'EMPTY',
@@ -603,12 +634,18 @@ class BinGridTile extends StatelessWidget {
                     const SizedBox(height: 3),
                     Row(
                       children: [
-                        const Icon(Icons.place_outlined, size: 12, color: AppColors.muted),
+                        const Icon(
+                          Icons.place_outlined,
+                          size: 12,
+                          color: AppColors.muted,
+                        ),
                         const SizedBox(width: 3),
                         Expanded(
                           child: Text(
                             zone,
-                            style: AppTextStyles.bodyMediumMuted.copyWith(height: 1.2),
+                            style: AppTextStyles.bodyMediumMuted.copyWith(
+                              height: 1.2,
+                            ),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                           ),
@@ -721,7 +758,10 @@ class DetailRow extends StatelessWidget {
             child: Text(
               value,
               textAlign: TextAlign.right,
-              style: AppTextStyles.bodyLarge.copyWith(fontWeight: FontWeight.w700, color: valueColor ?? AppColors.ink),
+              style: AppTextStyles.bodyLarge.copyWith(
+                fontWeight: FontWeight.w700,
+                color: valueColor ?? AppColors.ink,
+              ),
             ),
           ),
         ],
@@ -733,7 +773,9 @@ class DetailRow extends StatelessWidget {
       children: [
         Icon(
           icon,
-          color: highlight ? AppColors.success : (isDone ? AppColors.primary : AppColors.muted),
+          color: highlight
+              ? AppColors.success
+              : (isDone ? AppColors.primary : AppColors.muted),
           size: 20,
         ),
         const SizedBox(width: AppSpacing.md),
@@ -741,12 +783,19 @@ class DetailRow extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(label.toUpperCase(), style: AppTextStyles.eyebrow.copyWith(fontSize: AppColors.sizeEyebrowSmall, fontWeight: FontWeight.bold)),
+              Text(
+                label.toUpperCase(),
+                style: AppTextStyles.eyebrow.copyWith(
+                  fontSize: AppColors.sizeEyebrowSmall,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
               const SizedBox(height: 2),
               Text(
                 value,
                 style: AppTextStyles.bodyLarge.copyWith(
-                  color: valueColor ?? (isDone ? AppColors.ink : AppColors.muted),
+                  color:
+                      valueColor ?? (isDone ? AppColors.ink : AppColors.muted),
                   fontWeight: isDone ? FontWeight.bold : FontWeight.normal,
                 ),
               ),

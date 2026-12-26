@@ -91,8 +91,12 @@ class ReportModel {
       'assignedTo': assignedTo,
       'adminNote': adminNote,
       'createdAt': AppDateUtils.toTimestamp(createdAt),
-      'updatedAt': updatedAt != null ? AppDateUtils.toTimestamp(updatedAt) : null,
-      'resolvedAt': resolvedAt != null ? AppDateUtils.toTimestamp(resolvedAt) : null,
+      'updatedAt': updatedAt != null
+          ? AppDateUtils.toTimestamp(updatedAt)
+          : null,
+      'resolvedAt': resolvedAt != null
+          ? AppDateUtils.toTimestamp(resolvedAt)
+          : null,
       'reportType': reportType,
     };
   }

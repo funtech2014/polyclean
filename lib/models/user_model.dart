@@ -85,7 +85,9 @@ class UserModel {
       locationOptIn: map['locationOptIn'] ?? false,
       campusId: map['campusId'],
       campusSetManually: map['campusSetManually'] ?? false,
-      fcmTokens: map['fcmTokens'] != null ? List<String>.from(map['fcmTokens']) : null,
+      fcmTokens: map['fcmTokens'] != null
+          ? List<String>.from(map['fcmTokens'])
+          : null,
     );
   }
 
@@ -102,16 +104,22 @@ class UserModel {
       'gender': gender,
       'isActive': isActive,
       'fcmToken': fcmToken,
-      'lastSeenAt': lastSeenAt != null ? AppDateUtils.toTimestamp(lastSeenAt) : null,
+      'lastSeenAt': lastSeenAt != null
+          ? AppDateUtils.toTimestamp(lastSeenAt)
+          : null,
       'createdAt': AppDateUtils.toTimestamp(createdAt),
-      'updatedAt': updatedAt != null ? AppDateUtils.toTimestamp(updatedAt) : null,
+      'updatedAt': updatedAt != null
+          ? AppDateUtils.toTimestamp(updatedAt)
+          : null,
       'dailyRemindersOn': dailyRemindersOn,
       'lastRemindedOn': lastRemindedOn,
       'backgroundLocationGranted': backgroundLocationGranted,
       'lastLocationAccuracy': lastLocationAccuracy,
       'lastLat': lastLat,
       'lastLng': lastLng,
-      'lastLocationAt': lastLocationAt != null ? AppDateUtils.toTimestamp(lastLocationAt) : null,
+      'lastLocationAt': lastLocationAt != null
+          ? AppDateUtils.toTimestamp(lastLocationAt)
+          : null,
       'locationOptIn': locationOptIn,
       'campusId': campusId,
       'campusSetManually': campusSetManually,
@@ -164,7 +172,8 @@ class UserModel {
       updatedAt: updatedAt ?? this.updatedAt,
       dailyRemindersOn: dailyRemindersOn ?? this.dailyRemindersOn,
       lastRemindedOn: lastRemindedOn ?? this.lastRemindedOn,
-      backgroundLocationGranted: backgroundLocationGranted ?? this.backgroundLocationGranted,
+      backgroundLocationGranted:
+          backgroundLocationGranted ?? this.backgroundLocationGranted,
       lastLocationAccuracy: lastLocationAccuracy ?? this.lastLocationAccuracy,
       lastLat: lastLat ?? this.lastLat,
       lastLng: lastLng ?? this.lastLng,

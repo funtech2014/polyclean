@@ -44,7 +44,9 @@ void callbackDispatcher() {
 
       // Reject poor accuracy
       if (position.accuracy > 100) {
-        print('Background location: Accuracy too poor (${position.accuracy}m).');
+        print(
+          'Background location: Accuracy too poor (${position.accuracy}m).',
+        );
         return true;
       }
 
@@ -56,16 +58,27 @@ void callbackDispatcher() {
         final polygonList = data['polygon'] as List?;
         if (polygonList == null) continue;
 
-        final polygon = polygonList.map((p) => Map<String, dynamic>.from(p as Map)).toList();
-        final double buffer = (data['campusBufferMetres'] as num?)?.toDouble() ?? 0.0;
+        final polygon = polygonList
+            .map((p) => Map<String, dynamic>.from(p as Map))
+            .toList();
+        final double buffer =
+            (data['campusBufferMetres'] as num?)?.toDouble() ?? 0.0;
 
-        final isInside = GeofenceUtils.isPointInPolygon(position.latitude, position.longitude, polygon);
+        final isInside = GeofenceUtils.isPointInPolygon(
+          position.latitude,
+          position.longitude,
+          polygon,
+        );
         if (isInside) {
           matchedCampusId = data['id'] as String;
           break;
         }
 
-        final distance = GeofenceUtils.distanceToPolygonEdge(position.latitude, position.longitude, polygon);
+        final distance = GeofenceUtils.distanceToPolygonEdge(
+          position.latitude,
+          position.longitude,
+          polygon,
+        );
         if (distance <= buffer) {
           matchedCampusId = data['id'] as String;
           break;
@@ -73,17 +86,22 @@ void callbackDispatcher() {
       }
 
       // Write to the profiles table
-      await supabase.from(DbTables.profiles).update({
-        'lastLat': position.latitude,
-        'lastLng': position.longitude,
-        'lastLocationAt': AppDateUtils.serverTimestamp(),
-        'lastLocationAccuracy': position.accuracy,
-        'campusId': matchedCampusId,
-        'backgroundLocationGranted': true,
-        'locationOptIn': true,
-      }).eq('id', uid);
+      await supabase
+          .from(DbTables.profiles)
+          .update({
+            'lastLat': position.latitude,
+            'lastLng': position.longitude,
+            'lastLocationAt': AppDateUtils.serverTimestamp(),
+            'lastLocationAccuracy': position.accuracy,
+            'campusId': matchedCampusId,
+            'backgroundLocationGranted': true,
+            'locationOptIn': true,
+          })
+          .eq('id', uid);
 
-      print('Background location task completed successfully. Campus: $matchedCampusId');
+      print(
+        'Background location task completed successfully. Campus: $matchedCampusId',
+      );
     } catch (e) {
       print('Background location task error: $e');
     }
@@ -143,11 +161,15 @@ class LocationService {
             .eq('id', uid)
             .maybeSingle();
         if (data != null && data['lastLocationAt'] != null) {
-          final lastLocationAt = AppDateUtils.parseDateTime(data['lastLocationAt']);
+          final lastLocationAt = AppDateUtils.parseDateTime(
+            data['lastLocationAt'],
+          );
           if (lastLocationAt != null) {
             final difference = DateTime.now().difference(lastLocationAt);
             if (difference < const Duration(minutes: 15)) {
-              print('LocationService: Location update throttled (under 15 mins). Retrieving cached position.');
+              print(
+                'LocationService: Location update throttled (under 15 mins). Retrieving cached position.',
+              );
               final lastKnown = await Geolocator.getLastKnownPosition();
               if (lastKnown != null) return lastKnown;
               return await Geolocator.getCurrentPosition(
@@ -181,7 +203,9 @@ class LocationService {
 
       // Reject poor accuracy
       if (position.accuracy > 100) {
-        print('LocationService: Accuracy too poor (${position.accuracy}m). Foreground update rejected.');
+        print(
+          'LocationService: Accuracy too poor (${position.accuracy}m). Foreground update rejected.',
+        );
         return position;
       }
 
@@ -193,16 +217,27 @@ class LocationService {
         final polygonList = data['polygon'] as List?;
         if (polygonList == null) continue;
 
-        final polygon = polygonList.map((p) => Map<String, dynamic>.from(p as Map)).toList();
-        final double buffer = (data['campusBufferMetres'] as num?)?.toDouble() ?? 0.0;
+        final polygon = polygonList
+            .map((p) => Map<String, dynamic>.from(p as Map))
+            .toList();
+        final double buffer =
+            (data['campusBufferMetres'] as num?)?.toDouble() ?? 0.0;
 
-        final isInside = GeofenceUtils.isPointInPolygon(position.latitude, position.longitude, polygon);
+        final isInside = GeofenceUtils.isPointInPolygon(
+          position.latitude,
+          position.longitude,
+          polygon,
+        );
         if (isInside) {
           matchedCampusId = data['id'] as String;
           break;
         }
 
-        final distance = GeofenceUtils.distanceToPolygonEdge(position.latitude, position.longitude, polygon);
+        final distance = GeofenceUtils.distanceToPolygonEdge(
+          position.latitude,
+          position.longitude,
+          polygon,
+        );
         if (distance <= buffer) {
           matchedCampusId = data['id'] as String;
           break;
@@ -212,17 +247,22 @@ class LocationService {
       final isBackgroundGranted = permission == LocationPermission.always;
 
       // Update user profile
-      await supabase.from(DbTables.profiles).update({
-        'lastLat': position.latitude,
-        'lastLng': position.longitude,
-        'lastLocationAt': AppDateUtils.serverTimestamp(),
-        'lastLocationAccuracy': position.accuracy,
-        'campusId': matchedCampusId,
-        'locationOptIn': true,
-        'backgroundLocationGranted': isBackgroundGranted,
-      }).eq('id', uid);
+      await supabase
+          .from(DbTables.profiles)
+          .update({
+            'lastLat': position.latitude,
+            'lastLng': position.longitude,
+            'lastLocationAt': AppDateUtils.serverTimestamp(),
+            'lastLocationAccuracy': position.accuracy,
+            'campusId': matchedCampusId,
+            'locationOptIn': true,
+            'backgroundLocationGranted': isBackgroundGranted,
+          })
+          .eq('id', uid);
 
-      print('LocationService: Foreground location updated successfully. Campus: $matchedCampusId');
+      print(
+        'LocationService: Foreground location updated successfully. Campus: $matchedCampusId',
+      );
 
       // Sync background task
       await syncBackgroundWorker(true);
@@ -237,7 +277,9 @@ class LocationService {
   /// Syncs background task registration based on permissions and login state.
   Future<void> syncBackgroundWorker(bool isUserLoggedIn) async {
     if (!isUserLoggedIn) {
-      print('LocationService: Cancelling background location task (user signed out).');
+      print(
+        'LocationService: Cancelling background location task (user signed out).',
+      );
       await Workmanager().cancelByUniqueName(backgroundTaskName);
       return;
     }
@@ -246,18 +288,20 @@ class LocationService {
     final backgroundGranted = permission == LocationPermission.always;
 
     if (backgroundGranted) {
-      print('LocationService: Registering periodic background location task...');
+      print(
+        'LocationService: Registering periodic background location task...',
+      );
       await Workmanager().registerPeriodicTask(
         backgroundTaskName,
         backgroundTaskName,
         frequency: const Duration(hours: 2),
-        constraints: Constraints(
-          networkType: NetworkType.connected,
-        ),
+        constraints: Constraints(networkType: NetworkType.connected),
         existingWorkPolicy: ExistingPeriodicWorkPolicy.keep,
       );
     } else {
-      print('LocationService: Background permission not granted. Cancelling task.');
+      print(
+        'LocationService: Background permission not granted. Cancelling task.',
+      );
       await Workmanager().cancelByUniqueName(backgroundTaskName);
     }
   }
@@ -278,16 +322,31 @@ class LocationService {
     final double polytechnicLngMin = 4.4200;
     final double polytechnicLngMax = 4.4700;
 
-    if (lat >= polytechnicLatMin && lat <= polytechnicLatMax && lng >= polytechnicLngMin && lng <= polytechnicLngMax) {
+    if (lat >= polytechnicLatMin &&
+        lat <= polytechnicLatMax &&
+        lng >= polytechnicLngMin &&
+        lng <= polytechnicLngMax) {
       // It's inside Federal Polytechnic Ede, Osun State!
       // Let's pinpoint landmarks within the campus:
       final landmarks = [
-        {'name': 'Administrative Block A (Science Complex)', 'lat': 7.7385, 'lng': 4.4435},
+        {
+          'name': 'Administrative Block A (Science Complex)',
+          'lat': 7.7385,
+          'lng': 4.4435,
+        },
         {'name': 'Polytechnic Central Library', 'lat': 7.7372, 'lng': 4.4442},
         {'name': 'School Lecture Theatre (SLT)', 'lat': 7.7365, 'lng': 4.4450},
         {'name': 'South Campus Hostels', 'lat': 7.7325, 'lng': 4.4485},
-        {'name': 'Student Union Building (SUB) Plaza', 'lat': 7.7355, 'lng': 4.4430},
-        {'name': 'School Clinic / Medical Center', 'lat': 7.7390, 'lng': 4.4420},
+        {
+          'name': 'Student Union Building (SUB) Plaza',
+          'lat': 7.7355,
+          'lng': 4.4430,
+        },
+        {
+          'name': 'School Clinic / Medical Center',
+          'lat': 7.7390,
+          'lng': 4.4420,
+        },
         {'name': 'Main Gate / Assembly Ground', 'lat': 7.7410, 'lng': 4.4410},
         {'name': 'Staff Quarters West', 'lat': 7.7405, 'lng': 4.4390},
         {'name': 'Sports Complex Main Pitch', 'lat': 7.7345, 'lng': 4.4465},
@@ -299,7 +358,8 @@ class LocationService {
       for (final l in landmarks) {
         final double dLat = (l['lat'] as double) - lat;
         final double dLng = (l['lng'] as double) - lng;
-        final double dist = dLat * dLat + dLng * dLng; // Euclidean distance square
+        final double dist =
+            dLat * dLat + dLng * dLng; // Euclidean distance square
         if (dist < minDistance) {
           minDistance = dist;
           closestLandmark = l['name'] as String;
@@ -314,7 +374,9 @@ class LocationService {
 
     // 2. Let's do a fast Nominatim OpenStreetMap API query for real-world high-fidelity geocoding!
     try {
-      final uri = Uri.parse('https://nominatim.openstreetmap.org/reverse?format=json&lat=$lat&lon=$lng&zoom=18&addressdetails=1');
+      final uri = Uri.parse(
+        'https://nominatim.openstreetmap.org/reverse?format=json&lat=$lat&lon=$lng&zoom=18&addressdetails=1',
+      );
       final client = HttpClient();
       client.connectionTimeout = const Duration(seconds: 4);
       final request = await client.getUrl(uri);
@@ -322,7 +384,8 @@ class LocationService {
       final response = await request.close();
       if (response.statusCode == 200) {
         final content = await response.transform(utf8.decoder).join();
-        final Map<String, dynamic> data = jsonDecode(content) as Map<String, dynamic>;
+        final Map<String, dynamic> data =
+            jsonDecode(content) as Map<String, dynamic>;
         final String? displayName = data['display_name'] as String?;
         if (displayName != null && displayName.isNotEmpty) {
           // Shorten long address strings so it fits nicely on a phone screen
@@ -338,7 +401,9 @@ class LocationService {
     }
 
     // 3. High-fidelity location descriptions based on standard locations
-    if (lat.toStringAsFixed(2) == '38.91' || lat.toStringAsFixed(2) == '38.90' || (lat >= 38.0 && lat <= 39.0 && lng >= -78.0 && lng <= -76.0)) {
+    if (lat.toStringAsFixed(2) == '38.91' ||
+        lat.toStringAsFixed(2) == '38.90' ||
+        (lat >= 38.0 && lat <= 39.0 && lng >= -78.0 && lng <= -76.0)) {
       return 'Washington, D.C. Metropolitan Area';
     }
 

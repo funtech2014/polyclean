@@ -86,6 +86,8 @@ class AppColors {
 
   /// Fill-level-to-surface-tint helper method.
   static Color getFillLevelSurfaceColor(String fillLevel) {
-    return fillLevel.toLowerCase() == 'full' ? const Color(0xFFFFECEB) : const Color(0xFFE5FAF0);
+    return fillLevel.toLowerCase() == 'full'
+        ? const Color(0xFFFFECEB)
+        : const Color(0xFFE5FAF0);
   }
 }

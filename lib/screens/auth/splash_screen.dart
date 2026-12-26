@@ -20,7 +20,8 @@ class SplashScreen extends StatefulWidget {
   State<SplashScreen> createState() => _SplashScreenState();
 }
 
-class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderStateMixin {
+class _SplashScreenState extends State<SplashScreen>
+    with SingleTickerProviderStateMixin {
   late AnimationController _animationController;
   late Animation<double> _scaleAnimation;
   late Animation<double> _fadeAnimation;
@@ -73,23 +74,27 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
         _navigate(const AdminShell());
       } else {
         final prefs = await SharedPreferences.getInstance();
-        final onboardingCompleted = prefs.getBool('onboarding_completed') ?? false;
+        final onboardingCompleted =
+            prefs.getBool('onboarding_completed') ?? false;
 
         if (onboardingCompleted) {
           _navigate(const UserShell());
         } else {
-          final permissions = await PermissionOnboardingScreen.resolvePendingPermissions();
+          final permissions =
+              await PermissionOnboardingScreen.resolvePendingPermissions();
           if (permissions.pages.isEmpty) {
             await prefs.setBool('onboarding_completed', true);
             _navigate(const UserShell());
           } else {
-            _navigate(PermissionOnboardingScreen(
-              onOnboardingComplete: () {
-                Navigator.of(context).pushReplacement(
-                  MaterialPageRoute(builder: (context) => const UserShell()),
-                );
-              },
-            ));
+            _navigate(
+              PermissionOnboardingScreen(
+                onOnboardingComplete: () {
+                  Navigator.of(context).pushReplacement(
+                    MaterialPageRoute(builder: (context) => const UserShell()),
+                  );
+                },
+              ),
+            );
           }
         }
       }
@@ -162,12 +167,16 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
                     const SizedBox(height: 28),
                     Text(
                       'PolyClean',
-                      style: AppTextStyles.h1.copyWith(color: AppColors.primary),
+                      style: AppTextStyles.h1.copyWith(
+                        color: AppColors.primary,
+                      ),
                     ),
                     const SizedBox(height: 6),
                     Text(
                       'FEDERAL POLYTECHNIC EDE',
-                      style: AppTextStyles.eyebrow.copyWith(color: AppColors.muted),
+                      style: AppTextStyles.eyebrow.copyWith(
+                        color: AppColors.muted,
+                      ),
                     ),
                     const SizedBox(height: 56),
                     const _SplashProgressBar(),

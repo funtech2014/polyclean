@@ -9,14 +9,29 @@ class AppSnackbar {
   AppSnackbar._();
 
   static void showSuccess(BuildContext context, String message) {
-    _show(context, message: message, background: AppColors.success, icon: Icons.check_circle_outline);
+    _show(
+      context,
+      message: message,
+      background: AppColors.success,
+      icon: Icons.check_circle_outline,
+    );
   }
 
   static void showError(BuildContext context, String message) {
-    _show(context, message: message, background: AppColors.danger, icon: Icons.error_outline);
+    _show(
+      context,
+      message: message,
+      background: AppColors.danger,
+      icon: Icons.error_outline,
+    );
   }
 
-  static void _show(BuildContext context, {required String message, required Color background, required IconData icon}) {
+  static void _show(
+    BuildContext context, {
+    required String message,
+    required Color background,
+    required IconData icon,
+  }) {
     ScaffoldMessenger.of(context).clearSnackBars();
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
@@ -27,7 +42,10 @@ class AppSnackbar {
             Expanded(
               child: Text(
                 message,
-                style: AppTextStyles.bodyMedium.copyWith(color: Colors.white, fontWeight: FontWeight.w600),
+                style: AppTextStyles.bodyMedium.copyWith(
+                  color: Colors.white,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
             ),
           ],
@@ -62,19 +80,27 @@ class ConfirmDialog extends StatelessWidget {
     return AlertDialog(
       title: Text(title, style: AppTextStyles.h3),
       content: Text(content, style: AppTextStyles.bodyLarge),
-      actionsPadding: const EdgeInsets.only(bottom: AppSpacing.md16, right: AppSpacing.md16, left: AppSpacing.md16),
+      actionsPadding: const EdgeInsets.only(
+        bottom: AppSpacing.md16,
+        right: AppSpacing.md16,
+        left: AppSpacing.md16,
+      ),
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(false),
           child: Text(
             cancelText,
-            style: AppTextStyles.bodyMediumMuted.copyWith(fontWeight: FontWeight.w600),
+            style: AppTextStyles.bodyMediumMuted.copyWith(
+              fontWeight: FontWeight.w600,
+            ),
           ),
         ),
         ElevatedButton(
           onPressed: () => Navigator.of(context).pop(true),
           style: ElevatedButton.styleFrom(
-            backgroundColor: isDestructive ? AppColors.danger : AppColors.primary,
+            backgroundColor: isDestructive
+                ? AppColors.danger
+                : AppColors.primary,
             elevation: 0,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(AppSpacing.buttonRadius),
@@ -82,7 +108,10 @@ class ConfirmDialog extends StatelessWidget {
           ),
           child: Text(
             confirmText,
-            style: AppTextStyles.bodyMedium.copyWith(color: Colors.white, fontWeight: FontWeight.w700),
+            style: AppTextStyles.bodyMedium.copyWith(
+              color: Colors.white,
+              fontWeight: FontWeight.w700,
+            ),
           ),
         ),
       ],

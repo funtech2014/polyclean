@@ -22,7 +22,9 @@ class AuthProvider extends ChangeNotifier {
   StreamSubscription<String>? _fcmSubscription;
 
   AuthProvider(this._authService) {
-    _authSubscription = _authService.authStateChanges.listen(_onAuthStateChanged);
+    _authSubscription = _authService.authStateChanges.listen(
+      _onAuthStateChanged,
+    );
   }
 
   // Getters
@@ -64,7 +66,9 @@ class AuthProvider extends ChangeNotifier {
     _setLoading(true);
     _clearError();
     try {
-      final fcmToken = await FirebaseMessaging.instance.getToken().catchError((_) => null);
+      final fcmToken = await FirebaseMessaging.instance.getToken().catchError(
+        (_) => null,
+      );
       _currentUser = await _authService.signUp(
         fullName: fullName,
         email: email,
@@ -78,7 +82,10 @@ class AuthProvider extends ChangeNotifier {
 
       if (_currentUser != null) {
         _listenToFcmTokenRefresh(_currentUser!.uid);
-        PushNotificationService().initialize(_currentUser!.uid, _currentUser!.role);
+        PushNotificationService().initialize(
+          _currentUser!.uid,
+          _currentUser!.role,
+        );
       }
     } catch (e) {
       _setError(e.toString());
@@ -104,7 +111,9 @@ class AuthProvider extends ChangeNotifier {
       final uid = _currentUser?.uid;
       if (uid != null) {
         try {
-          final token = await FirebaseMessaging.instance.getToken().catchError((_) => null);
+          final token = await FirebaseMessaging.instance.getToken().catchError(
+            (_) => null,
+          );
           if (token != null && token.isNotEmpty) {
             await _authService.removeUserFcmToken(uid, token);
           }
@@ -244,7 +253,10 @@ class AuthProvider extends ChangeNotifier {
           _listenToFcmTokenRefresh(authUser.id);
           await _registerFcmToken(authUser.id);
           await LocationService().syncBackgroundWorker(true);
-          PushNotificationService().initialize(_currentUser!.uid, _currentUser!.role);
+          PushNotificationService().initialize(
+            _currentUser!.uid,
+            _currentUser!.role,
+          );
         } else {
           // If auth exists but profile doesn't, logout to login screen
           _isLoggedIn = false;
@@ -262,7 +274,9 @@ class AuthProvider extends ChangeNotifier {
   /// Registers or updates the FCM push token in the database.
   Future<void> _registerFcmToken(String uid) async {
     try {
-      final token = await FirebaseMessaging.instance.getToken().catchError((_) => null);
+      final token = await FirebaseMessaging.instance.getToken().catchError(
+        (_) => null,
+      );
       if (token != null && token != _currentUser?.fcmToken) {
         await _authService.updateUserFcmToken(uid, token);
         if (_currentUser != null) {
@@ -281,7 +295,9 @@ class AuthProvider extends ChangeNotifier {
   /// Subscribes to FCM token refresh events and updates the database profile accordingly.
   void _listenToFcmTokenRefresh(String uid) {
     _fcmSubscription?.cancel();
-    _fcmSubscription = FirebaseMessaging.instance.onTokenRefresh.listen((newToken) async {
+    _fcmSubscription = FirebaseMessaging.instance.onTokenRefresh.listen((
+      newToken,
+    ) async {
       await _authService.updateUserFcmToken(uid, newToken);
       if (_currentUser != null && _currentUser!.uid == uid) {
         _currentUser = _currentUser!.copyWith(

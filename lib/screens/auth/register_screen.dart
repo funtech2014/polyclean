@@ -67,7 +67,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
       _fullNameError = 'Full name is required';
       hasError = true;
     } else if (!RegExp(r"^[a-zA-Z\s'-]+$").hasMatch(fullName)) {
-      _fullNameError = 'Name can only contain letters, spaces, hyphens, and apostrophes';
+      _fullNameError =
+          'Name can only contain letters, spaces, hyphens, and apostrophes';
       hasError = true;
     } else if (fullName.length < 3) {
       _fullNameError = 'Name must be at least 3 characters long';
@@ -86,7 +87,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
       _phoneError = 'Phone number is required';
       hasError = true;
     } else if (!RegExp(r'^\+?[0-9\s\-()]+$').hasMatch(phone)) {
-      _phoneError = 'Phone number can only contain numbers and symbols (+, -, ())';
+      _phoneError =
+          'Phone number can only contain numbers and symbols (+, -, ())';
       hasError = true;
     } else {
       final digitsOnly = phone.replaceAll(RegExp(r'\D'), '');
@@ -103,7 +105,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
       _matricIdError = 'ID must be at least 5 characters long';
       hasError = true;
     } else if (!RegExp(r'^[a-zA-Z0-9/\s\-]+$').hasMatch(matricId)) {
-      _matricIdError = 'ID can only contain letters, numbers, slashes (/), and dashes (-)';
+      _matricIdError =
+          'ID can only contain letters, numbers, slashes (/), and dashes (-)';
       hasError = true;
     }
 
@@ -186,19 +189,22 @@ class _RegisterScreenState extends State<RegisterScreen> {
             child: Container(
               width: 260,
               height: 260,
-              decoration: BoxDecoration(shape: BoxShape.circle, color: AppColors.primary.withOpacity(0.06)),
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: AppColors.primary.withOpacity(0.06),
+              ),
             ),
           ),
           SafeArea(
             child: SingleChildScrollView(
-              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.screenHorizontalPadding, vertical: 12),
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppSpacing.screenHorizontalPadding,
+                vertical: 12,
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    'Join PolyClean',
-                    style: AppTextStyles.h2,
-                  ),
+                  Text('Join PolyClean', style: AppTextStyles.h2),
                   const SizedBox(height: 4),
                   Text(
                     'Sign up to make Federal Polytechnic Ede campus green, clean, and healthy for everyone.',
@@ -208,78 +214,80 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
                   // Form fields
                   AppTextField(
-                label: 'Full Name',
-                hintText: 'e.g., Tunde Adeleke',
-                controller: _fullNameController,
-                prefixIcon: Icons.person_outline,
-                errorText: _fullNameError,
-              ),
-              const SizedBox(height: 10),
-              AppTextField(
-                label: 'Email Address',
-                hintText: 'e.g., tunde@fedpoede.edu.ng',
-                controller: _emailController,
-                keyboardType: TextInputType.emailAddress,
-                prefixIcon: Icons.email_outlined,
-                errorText: _emailError,
-              ),
-              const SizedBox(height: 10),
-              AppTextField(
-                label: 'Phone Number',
-                hintText: 'e.g., 08102514058',
-                controller: _phoneController,
-                keyboardType: TextInputType.phone,
-                inputFormatters: [
-                  FilteringTextInputFormatter.allow(RegExp(r'[0-9+\-()\s]')),
-                  LengthLimitingTextInputFormatter(11),
-                ],
-                prefixIcon: Icons.phone_outlined,
-                errorText: _phoneError,
-              ),
-              const SizedBox(height: 10),
-              AppTextField(
-                label: 'Matriculation or Staff ID',
-                hintText: 'e.g., FPE/FT/2026/0001',
-                controller: _matricIdController,
-                inputFormatters: [
-                  _UpperCaseTextFormatter(),
-                ],
-                prefixIcon: Icons.badge_outlined,
-                errorText: _matricIdError,
-              ),
-              const SizedBox(height: 10),
-              AppTextField(
-                label: 'Department (Optional)',
-                hintText: 'e.g., Computer Science',
-                controller: _departmentController,
-                prefixIcon: Icons.business_outlined,
-                errorText: _departmentError,
-              ),
-              const SizedBox(height: 10),
-              AppTextField(
-                label: 'Password',
-                hintText: 'Create a strong password (min 6 chars)',
-                controller: _passwordController,
-                isObscure: _isPasswordObscure,
-                prefixIcon: Icons.lock_outlined,
-                suffixIcon: _isPasswordObscure ? Icons.visibility_off_outlined : Icons.visibility_outlined,
-                onSuffixTap: () {
-                  setState(() {
-                    _isPasswordObscure = !_isPasswordObscure;
-                  });
-                },
-                errorText: _passwordError,
-              ),
-              const SizedBox(height: 24),
+                    label: 'Full Name',
+                    hintText: 'e.g., Tunde Adeleke',
+                    controller: _fullNameController,
+                    prefixIcon: Icons.person_outline,
+                    errorText: _fullNameError,
+                  ),
+                  const SizedBox(height: 10),
+                  AppTextField(
+                    label: 'Email Address',
+                    hintText: 'e.g., tunde@fedpoede.edu.ng',
+                    controller: _emailController,
+                    keyboardType: TextInputType.emailAddress,
+                    prefixIcon: Icons.email_outlined,
+                    errorText: _emailError,
+                  ),
+                  const SizedBox(height: 10),
+                  AppTextField(
+                    label: 'Phone Number',
+                    hintText: 'e.g., 08102514058',
+                    controller: _phoneController,
+                    keyboardType: TextInputType.phone,
+                    inputFormatters: [
+                      FilteringTextInputFormatter.allow(
+                        RegExp(r'[0-9+\-()\s]'),
+                      ),
+                      LengthLimitingTextInputFormatter(11),
+                    ],
+                    prefixIcon: Icons.phone_outlined,
+                    errorText: _phoneError,
+                  ),
+                  const SizedBox(height: 10),
+                  AppTextField(
+                    label: 'Matriculation or Staff ID',
+                    hintText: 'e.g., FPE/FT/2026/0001',
+                    controller: _matricIdController,
+                    inputFormatters: [_UpperCaseTextFormatter()],
+                    prefixIcon: Icons.badge_outlined,
+                    errorText: _matricIdError,
+                  ),
+                  const SizedBox(height: 10),
+                  AppTextField(
+                    label: 'Department (Optional)',
+                    hintText: 'e.g., Computer Science',
+                    controller: _departmentController,
+                    prefixIcon: Icons.business_outlined,
+                    errorText: _departmentError,
+                  ),
+                  const SizedBox(height: 10),
+                  AppTextField(
+                    label: 'Password',
+                    hintText: 'Create a strong password (min 6 chars)',
+                    controller: _passwordController,
+                    isObscure: _isPasswordObscure,
+                    prefixIcon: Icons.lock_outlined,
+                    suffixIcon: _isPasswordObscure
+                        ? Icons.visibility_off_outlined
+                        : Icons.visibility_outlined,
+                    onSuffixTap: () {
+                      setState(() {
+                        _isPasswordObscure = !_isPasswordObscure;
+                      });
+                    },
+                    errorText: _passwordError,
+                  ),
+                  const SizedBox(height: 24),
 
-              // Submit Button
-              PrimaryButton(
-                text: 'Sign Up',
-                onPressed: _validateAndSubmit,
-                isLoading: authProvider.isLoading,
-                icon: Icons.person_add_outlined,
-              ),
-              const SizedBox(height: 24),
+                  // Submit Button
+                  PrimaryButton(
+                    text: 'Sign Up',
+                    onPressed: _validateAndSubmit,
+                    isLoading: authProvider.isLoading,
+                    icon: Icons.person_add_outlined,
+                  ),
+                  const SizedBox(height: 24),
                 ],
               ),
             ),
@@ -293,7 +301,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
 class _UpperCaseTextFormatter extends TextInputFormatter {
   @override
   TextEditingValue formatEditUpdate(
-      TextEditingValue oldValue, TextEditingValue newValue) {
+    TextEditingValue oldValue,
+    TextEditingValue newValue,
+  ) {
     return TextEditingValue(
       text: newValue.text.toUpperCase(),
       selection: newValue.selection,

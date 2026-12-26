@@ -47,7 +47,10 @@ class _UserBinsScreenState extends State<UserBinsScreen> {
   @override
   void initState() {
     super.initState();
-    _binsStream = Provider.of<BinProvider>(context, listen: false).streamActiveBins();
+    _binsStream = Provider.of<BinProvider>(
+      context,
+      listen: false,
+    ).streamActiveBins();
     _getUserLocation();
   }
 
@@ -70,7 +73,9 @@ class _UserBinsScreenState extends State<UserBinsScreen> {
 
   void _openBinDetail(BinModel bin) {
     Navigator.of(context).push(
-      MaterialPageRoute(builder: (context) => BinDetailScreen(binId: bin.binId)),
+      MaterialPageRoute(
+        builder: (context) => BinDetailScreen(binId: bin.binId),
+      ),
     );
   }
 
@@ -103,7 +108,9 @@ class _UserBinsScreenState extends State<UserBinsScreen> {
       ll.LatLng(minLat - pad, minLng - pad),
       ll.LatLng(maxLat + pad, maxLng + pad),
     );
-    _mapController.fitCamera(CameraFit.bounds(bounds: bounds, padding: const EdgeInsets.all(48)));
+    _mapController.fitCamera(
+      CameraFit.bounds(bounds: bounds, padding: const EdgeInsets.all(48)),
+    );
   }
 
   @override
@@ -117,12 +124,16 @@ class _UserBinsScreenState extends State<UserBinsScreen> {
         actions: [
           IconButton(
             icon: Icon(
-              _viewMode == ViewMode.list ? Icons.map_outlined : Icons.list_alt_rounded,
+              _viewMode == ViewMode.list
+                  ? Icons.map_outlined
+                  : Icons.list_alt_rounded,
               color: AppColors.primary,
             ),
             onPressed: () {
               setState(() {
-                _viewMode = _viewMode == ViewMode.list ? ViewMode.map : ViewMode.list;
+                _viewMode = _viewMode == ViewMode.list
+                    ? ViewMode.map
+                    : ViewMode.list;
               });
             },
           ),
@@ -134,7 +145,10 @@ class _UserBinsScreenState extends State<UserBinsScreen> {
           children: [
             // Sticky Search & Filter Header
             Container(
-              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.screenHorizontalPadding, vertical: 8),
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppSpacing.screenHorizontalPadding,
+                vertical: 8,
+              ),
               decoration: const BoxDecoration(
                 color: Colors.white,
                 boxShadow: AppSpacing.shadowTight,
@@ -148,10 +162,16 @@ class _UserBinsScreenState extends State<UserBinsScreen> {
                     onChanged: (_) => setState(() {}),
                     decoration: InputDecoration(
                       hintText: 'Search bins by name or location...',
-                      prefixIcon: const Icon(Icons.search, color: AppColors.muted),
+                      prefixIcon: const Icon(
+                        Icons.search,
+                        color: AppColors.muted,
+                      ),
                       suffixIcon: _searchController.text.isNotEmpty
                           ? IconButton(
-                              icon: const Icon(Icons.clear, color: AppColors.muted),
+                              icon: const Icon(
+                                Icons.clear,
+                                color: AppColors.muted,
+                              ),
                               onPressed: () {
                                 _searchController.clear();
                                 setState(() {});
@@ -164,44 +184,63 @@ class _UserBinsScreenState extends State<UserBinsScreen> {
 
                   // Bin Status Filter Chips (ALL / EMPTY / FULL)
                   Row(
-                    children: [
-                      {'value': 'ALL', 'label': 'ALL', 'color': AppColors.primary},
-                      {'value': 'empty', 'label': 'EMPTY', 'color': AppColors.success},
-                      {'value': 'full', 'label': 'FULL', 'color': AppColors.danger},
-                    ].map((option) {
-                      final value = option['value'] as String;
-                      final label = option['label'] as String;
-                      final color = option['color'] as Color;
-                      final isSel = _selectedStatusFilter == value;
-
-                      return Padding(
-                        padding: const EdgeInsets.only(right: 8),
-                        child: ChoiceChip(
-                          label: Text(
-                            label,
-                            style: TextStyle(
-                              fontSize: AppColors.sizeEyebrow,
-                              fontWeight: FontWeight.bold,
-                              color: isSel ? Colors.white : color,
-                            ),
-                          ),
-                          selected: isSel,
-                          selectedColor: color,
-                          backgroundColor: AppColors.background,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(AppSpacing.chipRadius),
-                            side: BorderSide(color: isSel ? Colors.transparent : AppColors.border),
-                          ),
-                          onSelected: (selected) {
-                            if (selected) {
-                              setState(() {
-                                _selectedStatusFilter = value;
-                              });
-                            }
+                    children:
+                        [
+                          {
+                            'value': 'ALL',
+                            'label': 'ALL',
+                            'color': AppColors.primary,
                           },
-                        ),
-                      );
-                    }).toList(),
+                          {
+                            'value': 'empty',
+                            'label': 'EMPTY',
+                            'color': AppColors.success,
+                          },
+                          {
+                            'value': 'full',
+                            'label': 'FULL',
+                            'color': AppColors.danger,
+                          },
+                        ].map((option) {
+                          final value = option['value'] as String;
+                          final label = option['label'] as String;
+                          final color = option['color'] as Color;
+                          final isSel = _selectedStatusFilter == value;
+
+                          return Padding(
+                            padding: const EdgeInsets.only(right: 8),
+                            child: ChoiceChip(
+                              label: Text(
+                                label,
+                                style: TextStyle(
+                                  fontSize: AppColors.sizeEyebrow,
+                                  fontWeight: FontWeight.bold,
+                                  color: isSel ? Colors.white : color,
+                                ),
+                              ),
+                              selected: isSel,
+                              selectedColor: color,
+                              backgroundColor: AppColors.background,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(
+                                  AppSpacing.chipRadius,
+                                ),
+                                side: BorderSide(
+                                  color: isSel
+                                      ? Colors.transparent
+                                      : AppColors.border,
+                                ),
+                              ),
+                              onSelected: (selected) {
+                                if (selected) {
+                                  setState(() {
+                                    _selectedStatusFilter = value;
+                                  });
+                                }
+                              },
+                            ),
+                          );
+                        }).toList(),
                   ),
                 ],
               ),
@@ -210,14 +249,18 @@ class _UserBinsScreenState extends State<UserBinsScreen> {
             // Active View Mode area
             Expanded(
               child: StreamBuilder<List<ReportModel>>(
-                stream: Provider.of<ReportProvider>(context, listen: false).streamAllReports(),
+                stream: Provider.of<ReportProvider>(
+                  context,
+                  listen: false,
+                ).streamAllReports(),
                 builder: (context, reportsSnapshot) {
                   final reports = reportsSnapshot.data ?? [];
                   final binActivityCounts = <String, int>{};
                   for (final r in reports) {
                     final binId = r.binId;
                     if (binId == null) continue;
-                    binActivityCounts[binId] = (binActivityCounts[binId] ?? 0) + 1;
+                    binActivityCounts[binId] =
+                        (binActivityCounts[binId] ?? 0) + 1;
                   }
 
                   return StreamBuilder<List<BinModel>>(
@@ -225,7 +268,9 @@ class _UserBinsScreenState extends State<UserBinsScreen> {
                     builder: (context, snapshot) {
                       if (snapshot.connectionState == ConnectionState.waiting) {
                         return const Padding(
-                          padding: EdgeInsets.all(AppSpacing.screenHorizontalPadding),
+                          padding: EdgeInsets.all(
+                            AppSpacing.screenHorizontalPadding,
+                          ),
                           child: LoadingSkeleton(count: 4, height: 90),
                         );
                       }
@@ -235,8 +280,13 @@ class _UserBinsScreenState extends State<UserBinsScreen> {
                       // Apply search and status filters
                       final query = _searchController.text.toLowerCase();
                       final filteredBins = bins.where((bin) {
-                        final matchesSearch = bin.name.toLowerCase().contains(query) || bin.locationName.toLowerCase().contains(query);
-                        final matchesStatus = _selectedStatusFilter == 'ALL' || bin.fillLevel.toLowerCase() == _selectedStatusFilter;
+                        final matchesSearch =
+                            bin.name.toLowerCase().contains(query) ||
+                            bin.locationName.toLowerCase().contains(query);
+                        final matchesStatus =
+                            _selectedStatusFilter == 'ALL' ||
+                            bin.fillLevel.toLowerCase() ==
+                                _selectedStatusFilter;
                         return matchesSearch && matchesStatus;
                       }).toList();
 
@@ -244,7 +294,8 @@ class _UserBinsScreenState extends State<UserBinsScreen> {
                         return EmptyState(
                           icon: Icons.delete_sweep_outlined,
                           headline: 'No Bins Found',
-                          description: 'We couldn\'t find any active waste bins matching your current query or filters.',
+                          description:
+                              'We couldn\'t find any active waste bins matching your current query or filters.',
                           actionText: 'Reset Filters',
                           onActionTap: () {
                             setState(() {
@@ -258,7 +309,11 @@ class _UserBinsScreenState extends State<UserBinsScreen> {
                       // Sort by distance if user location is available
                       List<BinModel> sortedBins = filteredBins;
                       if (_userLat != null && _userLng != null) {
-                        sortedBins = binProvider.sortByProximity(filteredBins, _userLat!, _userLng!);
+                        sortedBins = binProvider.sortByProximity(
+                          filteredBins,
+                          _userLat!,
+                          _userLng!,
+                        );
                       }
 
                       if (_viewMode == ViewMode.list) {
@@ -270,31 +325,43 @@ class _UserBinsScreenState extends State<UserBinsScreen> {
                           color: AppColors.primary,
                           onRefresh: _getUserLocation,
                           child: GridView.builder(
-                          physics: const AlwaysScrollableScrollPhysics(),
-                          padding: const EdgeInsets.all(AppSpacing.screenHorizontalPadding),
-                          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                            crossAxisCount: 2,
-                            crossAxisSpacing: AppSpacing.cardVerticalGap,
-                            mainAxisSpacing: AppSpacing.cardVerticalGap,
-                            childAspectRatio: 0.95,
-                          ),
-                          itemCount: sortedBins.length,
-                          itemBuilder: (context, index) {
-                            final bin = sortedBins[index];
-                            final distance = _userLat != null && _userLng != null
-                                ? Geolocator.distanceBetween(_userLat!, _userLng!, bin.latitude, bin.longitude)
-                                : null;
-                            final activityCount = binActivityCounts[bin.binId] ?? 0;
+                            physics: const AlwaysScrollableScrollPhysics(),
+                            padding: const EdgeInsets.all(
+                              AppSpacing.screenHorizontalPadding,
+                            ),
+                            gridDelegate:
+                                const SliverGridDelegateWithFixedCrossAxisCount(
+                                  crossAxisCount: 2,
+                                  crossAxisSpacing: AppSpacing.cardVerticalGap,
+                                  mainAxisSpacing: AppSpacing.cardVerticalGap,
+                                  childAspectRatio: 0.95,
+                                ),
+                            itemCount: sortedBins.length,
+                            itemBuilder: (context, index) {
+                              final bin = sortedBins[index];
+                              final distance =
+                                  _userLat != null && _userLng != null
+                                  ? Geolocator.distanceBetween(
+                                      _userLat!,
+                                      _userLng!,
+                                      bin.latitude,
+                                      bin.longitude,
+                                    )
+                                  : null;
+                              final activityCount =
+                                  binActivityCounts[bin.binId] ?? 0;
 
-                            return BinGridTile(
-                              name: bin.name,
-                              zone: bin.zone,
-                              fillLevel: bin.fillLevel,
-                              activityCount: activityCount,
-                              distanceLabel: distance != null ? '${(distance / 1000).toStringAsFixed(2)} km away' : null,
-                              onTap: () => _openBinDetail(bin),
-                            );
-                          },
+                              return BinGridTile(
+                                name: bin.name,
+                                zone: bin.zone,
+                                fillLevel: bin.fillLevel,
+                                activityCount: activityCount,
+                                distanceLabel: distance != null
+                                    ? '${(distance / 1000).toStringAsFixed(2)} km away'
+                                    : null,
+                                onTap: () => _openBinDetail(bin),
+                              );
+                            },
                           ),
                         );
                       } else {
@@ -307,15 +374,25 @@ class _UserBinsScreenState extends State<UserBinsScreen> {
                         // (new bin added, filter/search changed) so every plotted
                         // marker actually ends up on screen, not just the ones
                         // near the initial camera target.
-                        final fitSignature = (sortedBins.map((b) => b.binId).toList()..sort()).join(',');
+                        final fitSignature =
+                            (sortedBins.map((b) => b.binId).toList()..sort())
+                                .join(',');
                         if (_mapReady && fitSignature != _lastFitSignature) {
                           _lastFitSignature = fitSignature;
-                          WidgetsBinding.instance.addPostFrameCallback((_) => _fitMapToBins(sortedBins));
+                          WidgetsBinding.instance.addPostFrameCallback(
+                            (_) => _fitMapToBins(sortedBins),
+                          );
                         }
 
                         final initialCenter = ll.LatLng(
-                          _userLat ?? (sortedBins.isNotEmpty ? sortedBins.first.latitude : 7.7380),
-                          _userLng ?? (sortedBins.isNotEmpty ? sortedBins.first.longitude : 4.4300),
+                          _userLat ??
+                              (sortedBins.isNotEmpty
+                                  ? sortedBins.first.latitude
+                                  : 7.7380),
+                          _userLng ??
+                              (sortedBins.isNotEmpty
+                                  ? sortedBins.first.longitude
+                                  : 4.4300),
                         );
 
                         return FlutterMap(
@@ -331,7 +408,8 @@ class _UserBinsScreenState extends State<UserBinsScreen> {
                           ),
                           children: [
                             TileLayer(
-                              urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+                              urlTemplate:
+                                  'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
                               userAgentPackageName: 'com.example.polyclean',
                             ),
                             if (_userLat != null && _userLng != null)
@@ -341,13 +419,18 @@ class _UserBinsScreenState extends State<UserBinsScreen> {
                                     point: ll.LatLng(_userLat!, _userLng!),
                                     width: 30,
                                     height: 30,
-                                    child: const Icon(Icons.my_location, size: 24, color: Colors.blueAccent),
+                                    child: const Icon(
+                                      Icons.my_location,
+                                      size: 24,
+                                      color: Colors.blueAccent,
+                                    ),
                                   ),
                                 ],
                               ),
                             MarkerLayer(
                               markers: sortedBins.map((bin) {
-                                final isFull = bin.fillLevel.toLowerCase() == 'full';
+                                final isFull =
+                                    bin.fillLevel.toLowerCase() == 'full';
                                 return Marker(
                                   point: ll.LatLng(bin.latitude, bin.longitude),
                                   width: 130,
@@ -355,7 +438,10 @@ class _UserBinsScreenState extends State<UserBinsScreen> {
                                   alignment: Alignment.topCenter,
                                   child: GestureDetector(
                                     onTap: () => _openBinDetail(bin),
-                                    child: _BinMarkerPill(name: bin.name, isFull: isFull),
+                                    child: _BinMarkerPill(
+                                      name: bin.name,
+                                      isFull: isFull,
+                                    ),
                                   ),
                                 );
                               }).toList(),
@@ -367,7 +453,7 @@ class _UserBinsScreenState extends State<UserBinsScreen> {
                   );
                 },
               ),
-            )
+            ),
           ],
         ),
       ),
@@ -396,7 +482,11 @@ class _BinMarkerPill extends StatelessWidget {
             borderRadius: BorderRadius.circular(18),
             border: Border.all(color: accent.withOpacity(0.30), width: 1.5),
             boxShadow: [
-              BoxShadow(color: Colors.black.withOpacity(0.16), blurRadius: 3, offset: const Offset(0, 2)),
+              BoxShadow(
+                color: Colors.black.withOpacity(0.16),
+                blurRadius: 3,
+                offset: const Offset(0, 2),
+              ),
             ],
           ),
           child: Row(
@@ -405,7 +495,11 @@ class _BinMarkerPill extends StatelessWidget {
               CircleAvatar(
                 radius: 13,
                 backgroundColor: accent,
-                child: const Icon(Icons.delete_rounded, size: 16, color: Colors.white),
+                child: const Icon(
+                  Icons.delete_rounded,
+                  size: 16,
+                  color: Colors.white,
+                ),
               ),
               const SizedBox(width: 8),
               Flexible(
@@ -413,7 +507,11 @@ class _BinMarkerPill extends StatelessWidget {
                   name,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.ink),
+                  style: const TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.ink,
+                  ),
                 ),
               ),
             ],

@@ -74,7 +74,10 @@ class _AdminDebugScreenState extends State<AdminDebugScreen> {
         throw 'Unable to acquire location details. Please ensure GPS is enabled.';
       }
 
-      final evaluations = await _evaluateCampuses(position.latitude, position.longitude);
+      final evaluations = await _evaluateCampuses(
+        position.latitude,
+        position.longitude,
+      );
       final matched = evaluations.where((c) => c.matched).toList();
 
       if (!mounted) return;
@@ -90,12 +93,17 @@ class _AdminDebugScreenState extends State<AdminDebugScreen> {
           _matchedCampusName = 'Unknown Location';
         } else {
           final first = matched.first;
-          _geofenceStatus = first.status == 'INSIDE' ? 'INSIDE GEOFENCE' : 'NEARBY GEOFENCE (BUFFERED)';
+          _geofenceStatus = first.status == 'INSIDE'
+              ? 'INSIDE GEOFENCE'
+              : 'NEARBY GEOFENCE (BUFFERED)';
           _matchedCampusName = first.name;
         }
       });
       if (mounted) {
-        AppSnackbar.showSuccess(context, 'Manual location sync completed successfully!');
+        AppSnackbar.showSuccess(
+          context,
+          'Manual location sync completed successfully!',
+        );
       }
     } catch (e) {
       if (!mounted) return;
@@ -118,22 +126,26 @@ class _AdminDebugScreenState extends State<AdminDebugScreen> {
       final polygonList = data['polygon'] as List?;
       if (polygonList == null) continue;
 
-      final polygon = polygonList.map((p) => Map<String, dynamic>.from(p as Map)).toList();
+      final polygon = polygonList
+          .map((p) => Map<String, dynamic>.from(p as Map))
+          .toList();
       final buffer = (data['campusBufferMetres'] as num?)?.toDouble() ?? 0.0;
 
       final isInside = GeofenceUtils.isPointInPolygon(lat, lng, polygon);
       final distance = GeofenceUtils.distanceToPolygonEdge(lat, lng, polygon);
 
-      results.add(_CampusEval(
-        id: data['id'] as String,
-        name: (data['name'] as String?) ?? 'Campus',
-        polygon: polygon,
-        isTest: data['isTest'] == true,
-        status: isInside
-            ? 'INSIDE'
-            : (distance <= buffer ? 'NEARBY' : 'OUTSIDE'),
-        distanceMetres: distance,
-      ));
+      results.add(
+        _CampusEval(
+          id: data['id'] as String,
+          name: (data['name'] as String?) ?? 'Campus',
+          polygon: polygon,
+          isTest: data['isTest'] == true,
+          status: isInside
+              ? 'INSIDE'
+              : (distance <= buffer ? 'NEARBY' : 'OUTSIDE'),
+          distanceMetres: distance,
+        ),
+      );
     }
 
     // Matched campuses first so the relevant one is easiest to spot.
@@ -154,16 +166,24 @@ class _AdminDebugScreenState extends State<AdminDebugScreen> {
 
   Future<void> _useTestLocation() async {
     if (_lat == null || _lng == null) {
-      AppSnackbar.showError(context, 'Sync your location first, then try again.');
+      AppSnackbar.showError(
+        context,
+        'Sync your location first, then try again.',
+      );
       return;
     }
     setState(() => _isBusy = true);
     try {
       await _campusService.useTestLocation(_lat!, _lng!);
-      if (mounted) AppSnackbar.showSuccess(context, 'Geofence now set to your current location.');
+      if (mounted)
+        AppSnackbar.showSuccess(
+          context,
+          'Geofence now set to your current location.',
+        );
       await _refreshCurrentLocation();
     } catch (e) {
-      if (mounted) AppSnackbar.showError(context, 'Failed to set test geofence: $e');
+      if (mounted)
+        AppSnackbar.showError(context, 'Failed to set test geofence: $e');
     } finally {
       if (mounted) setState(() => _isBusy = false);
     }
@@ -173,10 +193,15 @@ class _AdminDebugScreenState extends State<AdminDebugScreen> {
     setState(() => _isBusy = true);
     try {
       await _campusService.useEdeCampus();
-      if (mounted) AppSnackbar.showSuccess(context, 'Restored the real Ede campus geofence.');
+      if (mounted)
+        AppSnackbar.showSuccess(
+          context,
+          'Restored the real Ede campus geofence.',
+        );
       await _refreshCurrentLocation();
     } catch (e) {
-      if (mounted) AppSnackbar.showError(context, 'Failed to restore Ede campus: $e');
+      if (mounted)
+        AppSnackbar.showError(context, 'Failed to restore Ede campus: $e');
     } finally {
       if (mounted) setState(() => _isBusy = false);
     }
@@ -198,10 +223,14 @@ class _AdminDebugScreenState extends State<AdminDebugScreen> {
           .select('id');
 
       if (mounted) {
-        AppSnackbar.showSuccess(context, 'Daily reminder unlocked for ${users.length} user(s).');
+        AppSnackbar.showSuccess(
+          context,
+          'Daily reminder unlocked for ${users.length} user(s).',
+        );
       }
     } catch (e) {
-      if (mounted) AppSnackbar.showError(context, 'Failed to reset reminder: $e');
+      if (mounted)
+        AppSnackbar.showError(context, 'Failed to reset reminder: $e');
     } finally {
       if (mounted) setState(() => _isBusy = false);
     }
@@ -223,13 +252,18 @@ class _AdminDebugScreenState extends State<AdminDebugScreen> {
             ),
             child: Row(
               children: [
-                const Icon(Icons.warning_amber_rounded, color: AppColors.warning),
+                const Icon(
+                  Icons.warning_amber_rounded,
+                  color: AppColors.warning,
+                ),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Text(
                     'Test geofence is ACTIVE. Reminders trigger at your current location, not Ede. '
                     'Tap "Use Ede Campus" when you are done testing.',
-                    style: AppTextStyles.bodyMedium.copyWith(color: AppColors.ink),
+                    style: AppTextStyles.bodyMedium.copyWith(
+                      color: AppColors.ink,
+                    ),
                   ),
                 ),
               ],
@@ -283,27 +317,37 @@ class _AdminDebugScreenState extends State<AdminDebugScreen> {
                 Expanded(
                   child: Text(
                     campus.name,
-                    style: AppTextStyles.subhead.copyWith(fontWeight: FontWeight.bold),
+                    style: AppTextStyles.subhead.copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
                     maxLines: 2,
                   ),
                 ),
                 const SizedBox(width: 8),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 4,
+                  ),
                   decoration: BoxDecoration(
                     color: color.withOpacity(0.1),
                     borderRadius: BorderRadius.circular(AppSpacing.chipRadius),
                   ),
                   child: Text(
                     campus.status,
-                    style: AppTextStyles.eyebrow.copyWith(color: color, fontWeight: FontWeight.w800),
+                    style: AppTextStyles.eyebrow.copyWith(
+                      color: color,
+                      fontWeight: FontWeight.w800,
+                    ),
                   ),
                 ),
               ],
             ),
             const SizedBox(height: 2),
             Text(
-              campus.isTest ? 'Temporary test geofence' : 'Document: ${campus.id}',
+              campus.isTest
+                  ? 'Temporary test geofence'
+                  : 'Document: ${campus.id}',
               style: AppTextStyles.bodyMediumMuted,
             ),
             const Divider(color: AppColors.border, height: 20),
@@ -323,8 +367,18 @@ class _AdminDebugScreenState extends State<AdminDebugScreen> {
                   children: [
                     Container(
                       padding: const EdgeInsets.all(6),
-                      decoration: const BoxDecoration(color: AppColors.primarySurface, shape: BoxShape.circle),
-                      child: Text('$idx', style: const TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: AppColors.primary)),
+                      decoration: const BoxDecoration(
+                        color: AppColors.primarySurface,
+                        shape: BoxShape.circle,
+                      ),
+                      child: Text(
+                        '$idx',
+                        style: const TextStyle(
+                          fontSize: 10,
+                          fontWeight: FontWeight.bold,
+                          color: AppColors.primary,
+                        ),
+                      ),
                     ),
                     const SizedBox(width: 12),
                     Expanded(
@@ -385,29 +439,57 @@ class _AdminDebugScreenState extends State<AdminDebugScreen> {
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Text('LIVE TELEMETRY READOUT', style: AppTextStyles.eyebrow.copyWith(color: AppColors.primary, fontWeight: FontWeight.bold)),
+                              Text(
+                                'LIVE TELEMETRY READOUT',
+                                style: AppTextStyles.eyebrow.copyWith(
+                                  color: AppColors.primary,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
                               Container(
                                 width: 10,
                                 height: 10,
-                                decoration: const BoxDecoration(color: AppColors.success, shape: BoxShape.circle),
+                                decoration: const BoxDecoration(
+                                  color: AppColors.success,
+                                  shape: BoxShape.circle,
+                                ),
                               ),
                             ],
                           ),
                           const SizedBox(height: 14),
-                          DetailRow(label: 'CURRENT LATITUDE', value: _lat?.toString() ?? 'N/A'),
+                          DetailRow(
+                            label: 'CURRENT LATITUDE',
+                            value: _lat?.toString() ?? 'N/A',
+                          ),
                           const SizedBox(height: 10),
-                          DetailRow(label: 'CURRENT LONGITUDE', value: _lng?.toString() ?? 'N/A'),
+                          DetailRow(
+                            label: 'CURRENT LONGITUDE',
+                            value: _lng?.toString() ?? 'N/A',
+                          ),
                           const SizedBox(height: 10),
-                          DetailRow(label: 'TELEMETRY ACCURACY', value: _accuracy != null ? '${_accuracy!.toStringAsFixed(1)} metres' : 'N/A'),
+                          DetailRow(
+                            label: 'TELEMETRY ACCURACY',
+                            value: _accuracy != null
+                                ? '${_accuracy!.toStringAsFixed(1)} metres'
+                                : 'N/A',
+                          ),
                           const Divider(color: AppColors.border, height: 24),
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Text('GEOFENCE STATUS:', style: AppTextStyles.eyebrow),
+                              Text(
+                                'GEOFENCE STATUS:',
+                                style: AppTextStyles.eyebrow,
+                              ),
                               Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 10,
+                                  vertical: 4,
+                                ),
                                 decoration: BoxDecoration(
-                                  color: _geofenceStatus.contains('INSIDE') ? AppColors.success.withOpacity(0.1) : AppColors.danger.withOpacity(0.1),
+                                  color: _geofenceStatus.contains('INSIDE')
+                                      ? AppColors.success.withOpacity(0.1)
+                                      : AppColors.danger.withOpacity(0.1),
                                   borderRadius: BorderRadius.circular(12),
                                 ),
                                 child: Text(
@@ -415,15 +497,20 @@ class _AdminDebugScreenState extends State<AdminDebugScreen> {
                                   style: TextStyle(
                                     fontSize: 10,
                                     fontWeight: FontWeight.bold,
-                                    color: _geofenceStatus.contains('INSIDE') ? AppColors.success : AppColors.danger,
+                                    color: _geofenceStatus.contains('INSIDE')
+                                        ? AppColors.success
+                                        : AppColors.danger,
                                   ),
                                 ),
-                              )
+                              ),
                             ],
                           ),
                           if (_matchedCampusName != null) ...[
                             const SizedBox(height: 6),
-                            DetailRow(label: 'CAMPUS MATCHED', value: _matchedCampusName!),
+                            DetailRow(
+                              label: 'CAMPUS MATCHED',
+                              value: _matchedCampusName!,
+                            ),
                           ],
                         ],
                       ),
@@ -447,7 +534,10 @@ class _AdminDebugScreenState extends State<AdminDebugScreen> {
               const SizedBox(height: 28),
 
               // 3. Live campus polygons straight from Firestore
-              SectionHeader(title: 'Configured Campuses', eyebrow: 'GEOFENCE SOURCE (SUPABASE)'),
+              SectionHeader(
+                title: 'Configured Campuses',
+                eyebrow: 'GEOFENCE SOURCE (SUPABASE)',
+              ),
               const SizedBox(height: 12),
               if (_isLoading)
                 const LoadingSkeleton(count: 2, height: 120)
@@ -455,7 +545,8 @@ class _AdminDebugScreenState extends State<AdminDebugScreen> {
                 const EmptyState(
                   icon: Icons.public_off_outlined,
                   headline: 'No campuses configured',
-                  description: 'No geofence polygons exist yet. Tap "Use Ede Campus" to create the default one.',
+                  description:
+                      'No geofence polygons exist yet. Tap "Use Ede Campus" to create the default one.',
                   compact: true,
                 )
               else
@@ -464,17 +555,35 @@ class _AdminDebugScreenState extends State<AdminDebugScreen> {
               const SizedBox(height: 28),
 
               // 4. Background service settings
-              SectionHeader(title: 'Background Process Monitor', eyebrow: 'TELEMETRY STATUS'),
+              SectionHeader(
+                title: 'Background Process Monitor',
+                eyebrow: 'TELEMETRY STATUS',
+              ),
               const SizedBox(height: 12),
               AppCard(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 8,
+                ),
                 child: Column(
                   children: [
-                    _buildStatusTile('Background Engine', 'Workmanager PeriodicTask', isOk: true),
+                    _buildStatusTile(
+                      'Background Engine',
+                      'Workmanager PeriodicTask',
+                      isOk: true,
+                    ),
                     const Divider(color: AppColors.border, height: 1),
-                    _buildStatusTile('Execution Interval', '15 Minutes (System Periodic Limit)', isOk: true),
+                    _buildStatusTile(
+                      'Execution Interval',
+                      '15 Minutes (System Periodic Limit)',
+                      isOk: true,
+                    ),
                     const Divider(color: AppColors.border, height: 1),
-                    _buildStatusTile('Wakeup Lock status', 'Deduplicated Lock active', isOk: true),
+                    _buildStatusTile(
+                      'Wakeup Lock status',
+                      'Deduplicated Lock active',
+                      isOk: true,
+                    ),
                   ],
                 ),
               ),
@@ -489,7 +598,10 @@ class _AdminDebugScreenState extends State<AdminDebugScreen> {
   Widget _buildStatusTile(String title, String subtitle, {bool isOk = true}) {
     return ListTile(
       contentPadding: EdgeInsets.zero,
-      title: Text(title, style: AppTextStyles.bodyLarge.copyWith(fontWeight: FontWeight.bold)),
+      title: Text(
+        title,
+        style: AppTextStyles.bodyLarge.copyWith(fontWeight: FontWeight.bold),
+      ),
       subtitle: Text(subtitle, style: AppTextStyles.bodyMediumMuted),
       trailing: Icon(
         isOk ? Icons.check_circle_outline : Icons.error_outline,

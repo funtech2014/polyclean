@@ -59,7 +59,9 @@ class BinModel {
       'capacity': capacity,
       'fillLevel': fillLevel,
       'status': status,
-      'lastEmptiedAt': lastEmptiedAt != null ? AppDateUtils.toTimestamp(lastEmptiedAt) : null,
+      'lastEmptiedAt': lastEmptiedAt != null
+          ? AppDateUtils.toTimestamp(lastEmptiedAt)
+          : null,
       'createdBy': createdBy,
       'createdAt': AppDateUtils.toTimestamp(createdAt),
     };

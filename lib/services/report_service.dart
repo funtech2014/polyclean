@@ -32,7 +32,10 @@ class ReportService {
       // Precise createdAt at write time, matching Firestore's serverTimestamp intent.
       reportMap['createdAt'] = AppDateUtils.serverTimestamp();
 
-      await supabase.from(DbTables.reports).insert({'id': report.reportId, ...reportMap});
+      await supabase.from(DbTables.reports).insert({
+        'id': report.reportId,
+        ...reportMap,
+      });
     } catch (e) {
       throw 'Failed to create report: ${e.toString()}';
     }
@@ -48,7 +51,9 @@ class ReportService {
     final base = supabase.from(DbTables.reports).stream(primaryKey: ['id']);
     final filtered = status != null ? base.eq('status', status) : base;
     return filtered.order('createdAt', ascending: false).map((rows) {
-      return rows.map((row) => ReportModel.fromMap(row, row['id'] as String)).toList();
+      return rows
+          .map((row) => ReportModel.fromMap(row, row['id'] as String))
+          .toList();
     });
   }
 
@@ -61,7 +66,9 @@ class ReportService {
         .eq('userId', uid)
         .order('createdAt', ascending: false)
         .map((rows) {
-          return rows.map((row) => ReportModel.fromMap(row, row['id'] as String)).toList();
+          return rows
+              .map((row) => ReportModel.fromMap(row, row['id'] as String))
+              .toList();
         });
   }
 
@@ -75,7 +82,9 @@ class ReportService {
         .eq('binId', binId)
         .order('createdAt', ascending: false)
         .map((rows) {
-          return rows.map((row) => ReportModel.fromMap(row, row['id'] as String)).toList();
+          return rows
+              .map((row) => ReportModel.fromMap(row, row['id'] as String))
+              .toList();
         });
   }
 
@@ -127,9 +136,11 @@ class ReportService {
 
       // Send automated status update notification to reporter
       final statusLabel = newStatus.replaceAll('_', ' ');
-      final title = 'Report ${statusLabel[0].toUpperCase()}${statusLabel.substring(1)}';
+      final title =
+          'Report ${statusLabel[0].toUpperCase()}${statusLabel.substring(1)}';
 
-      String body = 'Your report "${report.title}" status has been updated to "$statusLabel".';
+      String body =
+          'Your report "${report.title}" status has been updated to "$statusLabel".';
       if (adminNote != null && adminNote.trim().isNotEmpty) {
         body += ' Note from Admin: "$adminNote"';
       }
@@ -152,8 +163,11 @@ class ReportService {
   /// Deletes a report row and cleans up its associated photo in Storage.
   Future<void> deleteReport(String reportId) async {
     try {
-      final doc =
-          await supabase.from(DbTables.reports).select().eq('id', reportId).maybeSingle();
+      final doc = await supabase
+          .from(DbTables.reports)
+          .select()
+          .eq('id', reportId)
+          .maybeSingle();
       if (doc == null) return;
 
       final report = ReportModel.fromMap(doc, reportId);
@@ -174,7 +188,9 @@ class ReportService {
   /// Counts every report, including bins reported as full.
   Future<Map<String, int>> getReportCounts() async {
     try {
-      final docs = await supabase.from(DbTables.reports).select('status, reportType');
+      final docs = await supabase
+          .from(DbTables.reports)
+          .select('status, reportType');
 
       int pending = 0;
       int inProgress = 0;

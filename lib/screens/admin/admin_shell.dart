@@ -35,11 +35,21 @@ class AdminShellState extends State<AdminShell> {
   void initState() {
     super.initState();
     _screens = [
-      AdminDashboardScreen(onMenuPressed: () => _scaffoldKey.currentState?.openDrawer()),
-      AdminReportsScreen(onMenuPressed: () => _scaffoldKey.currentState?.openDrawer()),
-      AdminManageScreen(onMenuPressed: () => _scaffoldKey.currentState?.openDrawer()),
-      AdminBroadcastScreen(onMenuPressed: () => _scaffoldKey.currentState?.openDrawer()),
-      AdminDebugScreen(onMenuPressed: () => _scaffoldKey.currentState?.openDrawer()),
+      AdminDashboardScreen(
+        onMenuPressed: () => _scaffoldKey.currentState?.openDrawer(),
+      ),
+      AdminReportsScreen(
+        onMenuPressed: () => _scaffoldKey.currentState?.openDrawer(),
+      ),
+      AdminManageScreen(
+        onMenuPressed: () => _scaffoldKey.currentState?.openDrawer(),
+      ),
+      AdminBroadcastScreen(
+        onMenuPressed: () => _scaffoldKey.currentState?.openDrawer(),
+      ),
+      AdminDebugScreen(
+        onMenuPressed: () => _scaffoldKey.currentState?.openDrawer(),
+      ),
     ];
   }
 
@@ -84,10 +94,7 @@ class AdminShellState extends State<AdminShell> {
         gradient: const LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [
-            AppColors.primaryDark,
-            AppColors.primary,
-          ],
+          colors: [AppColors.primaryDark, AppColors.primary],
         ),
         borderRadius: const BorderRadius.only(bottomRight: Radius.circular(28)),
         boxShadow: AppSpacing.shadowHeader(),
@@ -109,14 +116,20 @@ class AdminShellState extends State<AdminShell> {
                   children: [
                     Text(
                       user?.fullName ?? 'Admin User',
-                      style: AppTextStyles.h3.copyWith(color: Colors.white, fontSize: 18),
+                      style: AppTextStyles.h3.copyWith(
+                        color: Colors.white,
+                        fontSize: 18,
+                      ),
                       softWrap: true,
                       maxLines: 2,
                     ),
                     const SizedBox(height: 2),
                     Text(
                       user?.email ?? 'admin@polyclean.com',
-                      style: AppTextStyles.bodyMedium.copyWith(color: Colors.white.withOpacity(0.85), fontSize: 12),
+                      style: AppTextStyles.bodyMedium.copyWith(
+                        color: Colors.white.withOpacity(0.85),
+                        fontSize: 12,
+                      ),
                       overflow: TextOverflow.ellipsis,
                     ),
                   ],
@@ -133,7 +146,11 @@ class AdminShellState extends State<AdminShell> {
             ),
             child: Text(
               'ADMIN PANEL CONTROL',
-              style: AppTextStyles.eyebrow.copyWith(color: Colors.white, fontSize: 9, fontWeight: FontWeight.bold),
+              style: AppTextStyles.eyebrow.copyWith(
+                color: Colors.white,
+                fontSize: 9,
+                fontWeight: FontWeight.bold,
+              ),
             ),
           ),
         ],
@@ -171,9 +188,7 @@ class AdminShellState extends State<AdminShell> {
         ),
         subtitle: Text(
           subtitle,
-          style: AppTextStyles.bodyMediumMuted.copyWith(
-            fontSize: 11,
-          ),
+          style: AppTextStyles.bodyMediumMuted.copyWith(fontSize: 11),
         ),
         onTap: () {
           setState(() {
@@ -239,10 +254,15 @@ class AdminShellState extends State<AdminShell> {
                     endIndent: 20,
                   ),
                   Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 4,
+                    ),
                     child: ListTile(
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(AppSpacing.tileRadius),
+                        borderRadius: BorderRadius.circular(
+                          AppSpacing.tileRadius,
+                        ),
                       ),
                       leading: const Icon(
                         Icons.logout_rounded,
@@ -275,10 +295,7 @@ class AdminShellState extends State<AdminShell> {
           ],
         ),
       ),
-      body: IndexedStack(
-        index: _currentIndex,
-        children: _screens,
-      ),
+      body: IndexedStack(index: _currentIndex, children: _screens),
     );
   }
 }

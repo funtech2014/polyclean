@@ -33,11 +33,17 @@ class _AdminBroadcastScreenState extends State<AdminBroadcastScreen> {
     final body = _bodyController.text.trim();
 
     if (title.isEmpty || body.isEmpty) {
-      AppSnackbar.showError(context, 'Please complete both title and description body fields.');
+      AppSnackbar.showError(
+        context,
+        'Please complete both title and description body fields.',
+      );
       return;
     }
 
-    final notifProvider = Provider.of<NotificationProvider>(context, listen: false);
+    final notifProvider = Provider.of<NotificationProvider>(
+      context,
+      listen: false,
+    );
 
     final notif = NotificationModel(
       notificationId: const Uuid().v4(),
@@ -51,7 +57,10 @@ class _AdminBroadcastScreenState extends State<AdminBroadcastScreen> {
     try {
       await notifProvider.broadcast(notif);
       if (mounted) {
-        AppSnackbar.showSuccess(context, 'Announcement successfully broadcast to all campus users!');
+        AppSnackbar.showSuccess(
+          context,
+          'Announcement successfully broadcast to all campus users!',
+        );
         _clearForm();
       }
     } catch (e) {
@@ -148,8 +157,13 @@ class _AdminBroadcastScreenState extends State<AdminBroadcastScreen> {
                     const SizedBox(width: 10),
                     Expanded(
                       child: Text(
-                        _titleController.text.trim().isEmpty ? 'Notification preview' : _titleController.text.trim(),
-                        style: AppTextStyles.bodyLarge.copyWith(color: previewColor, fontWeight: FontWeight.w700),
+                        _titleController.text.trim().isEmpty
+                            ? 'Notification preview'
+                            : _titleController.text.trim(),
+                        style: AppTextStyles.bodyLarge.copyWith(
+                          color: previewColor,
+                          fontWeight: FontWeight.w700,
+                        ),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                       ),
@@ -164,9 +178,17 @@ class _AdminBroadcastScreenState extends State<AdminBroadcastScreen> {
               const SizedBox(height: 8),
               Row(
                 children: [
-                  _buildTypeChip('general', 'General Purple', AppColors.accentPurple),
+                  _buildTypeChip(
+                    'general',
+                    'General Purple',
+                    AppColors.accentPurple,
+                  ),
                   const SizedBox(width: 8),
-                  _buildTypeChip('collection', 'Collection Blue', AppColors.primary),
+                  _buildTypeChip(
+                    'collection',
+                    'Collection Blue',
+                    AppColors.primary,
+                  ),
                   const SizedBox(width: 8),
                   _buildTypeChip('warning', 'Warning Red', AppColors.danger),
                 ],

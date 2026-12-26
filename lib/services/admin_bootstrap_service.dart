@@ -22,7 +22,9 @@ class AdminBootstrapService {
       try {
         await _bootstrapDefaultCampus();
       } catch (e) {
-        print('AdminBootstrapService Warning: Failed to bootstrap default campus: $e');
+        print(
+          'AdminBootstrapService Warning: Failed to bootstrap default campus: $e',
+        );
       }
 
       // 2. Query users where role == admin, via a security-definer RPC since
@@ -30,8 +32,10 @@ class AdminBootstrapService {
       // caller see their own row.
       List<String> adminIds;
       try {
-        final result =
-            await supabase.rpc('profile_ids_by_role', params: {'p_role': AppConstants.roleAdmin});
+        final result = await supabase.rpc(
+          'profile_ids_by_role',
+          params: {'p_role': AppConstants.roleAdmin},
+        );
         adminIds = (result as List).cast<String>();
       } catch (e) {
         print('AdminBootstrapService: Error checking admin existence: $e');
@@ -47,8 +51,10 @@ class AdminBootstrapService {
       // 4. Admin not found. Check if somebody is already signed in
       final currentUser = supabase.auth.currentUser;
       if (currentUser != null) {
-        print('AdminBootstrapService: Admin row is missing, but a user is already signed in (${currentUser.email}). '
-            'Skipping default admin creation to prevent sign-out of active session.');
+        print(
+          'AdminBootstrapService: Admin row is missing, but a user is already signed in (${currentUser.email}). '
+          'Skipping default admin creation to prevent sign-out of active session.',
+        );
         return;
       }
 
@@ -58,28 +64,41 @@ class AdminBootstrapService {
 
       try {
         print('AdminBootstrapService: Creating default admin account...');
-        final response = await supabase.auth.signUp(email: adminEmail, password: adminPassword);
+        final response = await supabase.auth.signUp(
+          email: adminEmail,
+          password: adminPassword,
+        );
         final uid = response.user?.id;
         if (uid == null) throw 'Sign up did not return a user.';
         await _writeAdminDocument(uid, adminEmail);
-        print('AdminBootstrapService: Default admin account created successfully.');
+        print(
+          'AdminBootstrapService: Default admin account created successfully.',
+        );
       } on AuthException catch (e) {
         // 6. If email is already in use, Auth exists but the profile row is missing. Repair it.
         if (e.message.toLowerCase().contains('already registered')) {
-          print('AdminBootstrapService: Admin Auth account exists but profile row is missing. Repairing...');
+          print(
+            'AdminBootstrapService: Admin Auth account exists but profile row is missing. Repairing...',
+          );
           try {
-            final response = await supabase.auth
-                .signInWithPassword(email: adminEmail, password: adminPassword);
+            final response = await supabase.auth.signInWithPassword(
+              email: adminEmail,
+              password: adminPassword,
+            );
             final uid = response.user?.id;
             if (uid != null) {
               await _writeAdminDocument(uid, adminEmail);
               print('AdminBootstrapService: Admin row repair completed.');
             }
           } catch (innerErr) {
-            print('AdminBootstrapService: Error repairing admin row: $innerErr');
+            print(
+              'AdminBootstrapService: Error repairing admin row: $innerErr',
+            );
           }
         } else {
-          print('AdminBootstrapService: AuthException creating admin: ${e.message}');
+          print(
+            'AdminBootstrapService: AuthException creating admin: ${e.message}',
+          );
         }
       } catch (e) {
         print('AdminBootstrapService: Failed to create default admin: $e');
@@ -90,7 +109,9 @@ class AdminBootstrapService {
       }
     } catch (e) {
       // 7. Bootstrap failure logs and returns; must never block app start
-      print('AdminBootstrapService: Critical bootstrap exception caught (tolerated): $e');
+      print(
+        'AdminBootstrapService: Critical bootstrap exception caught (tolerated): $e',
+      );
     }
   }
 
@@ -109,7 +130,10 @@ class AdminBootstrapService {
       lastSeenAt: DateTime.now(),
       createdAt: DateTime.now(),
     );
-    await supabase.from(DbTables.profiles).upsert({'id': uid, ...adminUser.toMap()});
+    await supabase.from(DbTables.profiles).upsert({
+      'id': uid,
+      ...adminUser.toMap(),
+    });
   }
 
   /// Bootstraps default campus data if none exists. Runs via a
@@ -120,7 +144,9 @@ class AdminBootstrapService {
     try {
       await supabase.rpc('bootstrap_default_campus');
     } catch (e) {
-      print('AdminBootstrapService Warning: Failed to bootstrap default campus: $e');
+      print(
+        'AdminBootstrapService Warning: Failed to bootstrap default campus: $e',
+      );
     }
   }
 }

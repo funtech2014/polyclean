@@ -39,16 +39,16 @@ class UserShellState extends State<UserShell> {
 
     return Scaffold(
       backgroundColor: AppColors.background,
-      body: IndexedStack(
-        index: _currentIndex,
-        children: _screens,
-      ),
+      body: IndexedStack(index: _currentIndex, children: _screens),
       bottomNavigationBar: user == null
           ? const SizedBox.shrink()
           : SafeArea(
               minimum: const EdgeInsets.fromLTRB(16, 0, 16, 12),
               child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 8,
+                ),
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(24),
@@ -58,10 +58,30 @@ class UserShellState extends State<UserShell> {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
                   children: [
-                    _buildNavItem(0, Icons.home_rounded, Icons.home_outlined, 'Home'),
-                    _buildNavItem(1, Icons.add_photo_alternate_rounded, Icons.add_photo_alternate_outlined, 'Report'),
-                    _buildNavItem(2, Icons.delete_outline_rounded, Icons.delete_rounded, 'Bins'),
-                    _buildNavItem(3, Icons.person_rounded, Icons.person_outline_rounded, 'Profile'),
+                    _buildNavItem(
+                      0,
+                      Icons.home_rounded,
+                      Icons.home_outlined,
+                      'Home',
+                    ),
+                    _buildNavItem(
+                      1,
+                      Icons.add_photo_alternate_rounded,
+                      Icons.add_photo_alternate_outlined,
+                      'Report',
+                    ),
+                    _buildNavItem(
+                      2,
+                      Icons.delete_outline_rounded,
+                      Icons.delete_rounded,
+                      'Bins',
+                    ),
+                    _buildNavItem(
+                      3,
+                      Icons.person_rounded,
+                      Icons.person_outline_rounded,
+                      'Profile',
+                    ),
                   ],
                 ),
               ),
@@ -69,7 +89,12 @@ class UserShellState extends State<UserShell> {
     );
   }
 
-  Widget _buildNavItem(int index, IconData activeIcon, IconData inactiveIcon, String label) {
+  Widget _buildNavItem(
+    int index,
+    IconData activeIcon,
+    IconData inactiveIcon,
+    String label,
+  ) {
     final isSelected = _currentIndex == index;
     final themeColor = isSelected ? AppColors.primary : AppColors.muted;
 

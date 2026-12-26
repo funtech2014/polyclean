@@ -75,14 +75,22 @@ class AppTheme {
         ),
         labelStyle: AppTextStyles.bodyMedium,
         hintStyle: AppTextStyles.bodyMediumMuted,
-        contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 14,
+          vertical: 12,
+        ),
       ),
       chipTheme: ChipThemeData(
         backgroundColor: AppColors.surfaceAlt,
         selectedColor: AppColors.primarySurface,
         disabledColor: AppColors.surfaceAlt,
-        labelStyle: AppTextStyles.bodyMedium.copyWith(fontWeight: FontWeight.w600),
-        secondaryLabelStyle: AppTextStyles.bodyMedium.copyWith(color: AppColors.primary, fontWeight: FontWeight.w700),
+        labelStyle: AppTextStyles.bodyMedium.copyWith(
+          fontWeight: FontWeight.w600,
+        ),
+        secondaryLabelStyle: AppTextStyles.bodyMedium.copyWith(
+          color: AppColors.primary,
+          fontWeight: FontWeight.w700,
+        ),
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppSpacing.chipRadius),
@@ -109,18 +117,26 @@ class AppTheme {
       tabBarTheme: TabBarThemeData(
         labelColor: AppColors.primary,
         unselectedLabelColor: AppColors.muted,
-        labelStyle: AppTextStyles.bodyLarge.copyWith(fontWeight: FontWeight.w700),
-        unselectedLabelStyle: AppTextStyles.bodyLarge.copyWith(fontWeight: FontWeight.w600),
+        labelStyle: AppTextStyles.bodyLarge.copyWith(
+          fontWeight: FontWeight.w700,
+        ),
+        unselectedLabelStyle: AppTextStyles.bodyLarge.copyWith(
+          fontWeight: FontWeight.w600,
+        ),
         indicatorColor: AppColors.primary,
         indicatorSize: TabBarIndicatorSize.label,
         dividerColor: AppColors.border,
       ),
       switchTheme: SwitchThemeData(
         thumbColor: WidgetStateProperty.resolveWith(
-          (states) => states.contains(WidgetState.selected) ? Colors.white : Colors.white,
+          (states) => states.contains(WidgetState.selected)
+              ? Colors.white
+              : Colors.white,
         ),
         trackColor: WidgetStateProperty.resolveWith(
-          (states) => states.contains(WidgetState.selected) ? AppColors.primary : AppColors.border,
+          (states) => states.contains(WidgetState.selected)
+              ? AppColors.primary
+              : AppColors.border,
         ),
         trackOutlineColor: WidgetStateProperty.all(Colors.transparent),
       ),

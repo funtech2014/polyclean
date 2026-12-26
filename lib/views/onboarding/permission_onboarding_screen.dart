@@ -47,10 +47,12 @@ class PermissionOnboardingScreen extends StatefulWidget {
   }
 
   @override
-  State<PermissionOnboardingScreen> createState() => _PermissionOnboardingScreenState();
+  State<PermissionOnboardingScreen> createState() =>
+      _PermissionOnboardingScreenState();
 }
 
-class _PermissionOnboardingScreenState extends State<PermissionOnboardingScreen> {
+class _PermissionOnboardingScreenState
+    extends State<PermissionOnboardingScreen> {
   final PageController _pageController = PageController();
   int _currentPage = 0;
 
@@ -75,7 +77,9 @@ class _PermissionOnboardingScreenState extends State<PermissionOnboardingScreen>
       _backgroundStatus = initial.background;
       _isLoading = false;
       if (_pagesToShow.isEmpty) {
-        WidgetsBinding.instance.addPostFrameCallback((_) => _completeOnboarding());
+        WidgetsBinding.instance.addPostFrameCallback(
+          (_) => _completeOnboarding(),
+        );
       }
     } else {
       _checkCurrentStatuses();
@@ -221,7 +225,12 @@ class _PermissionOnboardingScreenState extends State<PermissionOnboardingScreen>
               children: [
                 // Top Progress indicator
                 Padding(
-                  padding: const EdgeInsets.only(left: 24.0, right: 24.0, top: 16.0, bottom: 8.0),
+                  padding: const EdgeInsets.only(
+                    left: 24.0,
+                    right: 24.0,
+                    top: 16.0,
+                    bottom: 8.0,
+                  ),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -233,7 +242,10 @@ class _PermissionOnboardingScreenState extends State<PermissionOnboardingScreen>
                         ),
                       ),
                       Row(
-                        children: List.generate(_pagesToShow.length, (index) => _buildDot(index)),
+                        children: List.generate(
+                          _pagesToShow.length,
+                          (index) => _buildDot(index),
+                        ),
                       ),
                     ],
                   ),
@@ -247,7 +259,8 @@ class _PermissionOnboardingScreenState extends State<PermissionOnboardingScreen>
                         _currentPage = page;
                       });
                     },
-                    physics: const NeverScrollableScrollPhysics(), // Force deliberate buttons
+                    physics:
+                        const NeverScrollableScrollPhysics(), // Force deliberate buttons
                     children: _pagesToShow.map((type) {
                       switch (type) {
                         case OnboardingPageType.notification:
@@ -263,7 +276,10 @@ class _PermissionOnboardingScreenState extends State<PermissionOnboardingScreen>
 
                 // Bottom actions
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 16.0),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 24.0,
+                    vertical: 16.0,
+                  ),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
@@ -285,9 +301,13 @@ class _PermissionOnboardingScreenState extends State<PermissionOnboardingScreen>
                         const SizedBox(width: 32),
                       ],
                       TextButton(
-                        onPressed: _currentPage == _pagesToShow.length - 1 ? _completeOnboarding : _nextPage,
+                        onPressed: _currentPage == _pagesToShow.length - 1
+                            ? _completeOnboarding
+                            : _nextPage,
                         child: Text(
-                          _currentPage == _pagesToShow.length - 1 ? 'Skip/Done' : 'Skip',
+                          _currentPage == _pagesToShow.length - 1
+                              ? 'Skip/Done'
+                              : 'Skip',
                           style: AppTextStyles.bodyLarge.copyWith(
                             color: AppColors.primary,
                             fontWeight: FontWeight.bold,
@@ -323,11 +343,13 @@ class _PermissionOnboardingScreenState extends State<PermissionOnboardingScreen>
     return _buildPageLayout(
       icon: Icons.notifications_active_outlined,
       title: 'Never Miss a Cleanup',
-      subtitle: 'Receive alerts when litter bins are overflowing, schedules are updated, or community events kick off on campus.',
+      subtitle:
+          'Receive alerts when litter bins are overflowing, schedules are updated, or community events kick off on campus.',
       status: _notifStatus,
       onRequest: _requestNotificationPermission,
       permissionName: 'Notifications',
-      instructions: 'Enable notifications to stay informed on clean campus reminders.',
+      instructions:
+          'Enable notifications to stay informed on clean campus reminders.',
     );
   }
 
@@ -335,7 +357,8 @@ class _PermissionOnboardingScreenState extends State<PermissionOnboardingScreen>
     return _buildPageLayout(
       icon: Icons.location_on_outlined,
       title: 'Find Bins Near You',
-      subtitle: 'Allow PolyClean to pinpoint your live location so we can filter report zones and recommend disposal bins on campus.',
+      subtitle:
+          'Allow PolyClean to pinpoint your live location so we can filter report zones and recommend disposal bins on campus.',
       status: _foregroundStatus,
       onRequest: _requestForegroundLocation,
       permissionName: 'Foreground Location',
@@ -347,11 +370,13 @@ class _PermissionOnboardingScreenState extends State<PermissionOnboardingScreen>
     return _buildPageLayout(
       icon: Icons.share_location_outlined,
       title: 'Seamless Campus Alerts (Optional)',
-      subtitle: 'Background location lets us remind you to keep the environment clean without keeping the app open. This is fully optional and safe.',
+      subtitle:
+          'Background location lets us remind you to keep the environment clean without keeping the app open. This is fully optional and safe.',
       status: _backgroundStatus,
       onRequest: _requestBackgroundLocation,
       permissionName: 'Background Location',
-      instructions: 'Set location access to "Allow all the time" in your device settings.',
+      instructions:
+          'Set location access to "Allow all the time" in your device settings.',
     );
   }
 
@@ -379,7 +404,9 @@ class _PermissionOnboardingScreenState extends State<PermissionOnboardingScreen>
               height: 88,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: isGranted ? AppColors.primary.withOpacity(0.12) : AppColors.surface,
+                color: isGranted
+                    ? AppColors.primary.withOpacity(0.12)
+                    : AppColors.surface,
                 border: Border.all(
                   color: isGranted ? AppColors.primary : AppColors.border,
                   width: 1.5,
@@ -473,19 +500,28 @@ class _PermissionOnboardingScreenState extends State<PermissionOnboardingScreen>
                     ? null
                     : (isPermanentlyDenied ? openAppSettings : onRequest),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: isGranted ? AppColors.surfaceAlt : AppColors.primary,
+                  backgroundColor: isGranted
+                      ? AppColors.surfaceAlt
+                      : AppColors.primary,
                   disabledBackgroundColor: AppColors.surfaceAlt,
                   foregroundColor: Colors.white,
                   elevation: 0,
-                  padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 28),
+                  padding: const EdgeInsets.symmetric(
+                    vertical: 10,
+                    horizontal: 28,
+                  ),
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(AppSpacing.buttonRadius),
+                    borderRadius: BorderRadius.circular(
+                      AppSpacing.buttonRadius,
+                    ),
                   ),
                 ),
                 child: Text(
                   isGranted
                       ? 'Granted'
-                      : (isPermanentlyDenied ? 'Open Settings' : 'Grant Permission'),
+                      : (isPermanentlyDenied
+                            ? 'Open Settings'
+                            : 'Grant Permission'),
                   style: AppTextStyles.bodyLarge.copyWith(
                     color: isGranted ? AppColors.muted : Colors.white,
                     fontWeight: FontWeight.bold,

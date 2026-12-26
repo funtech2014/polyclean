@@ -19,14 +19,17 @@ class AppAvatar extends StatelessWidget {
   Widget build(BuildContext context) {
     final initials = fullName.isNotEmpty
         ? fullName
-            .trim()
-            .split(RegExp(r'\s+'))
-            .map((e) => e[0].toUpperCase())
-            .take(2)
-            .join()
+              .trim()
+              .split(RegExp(r'\s+'))
+              .map((e) => e[0].toUpperCase())
+              .take(2)
+              .join()
         : '?';
 
-    if ((initials == 'PA' || fullName == 'PolyClean Administrator' || fullName == 'PolyClean Admin') && (photoUrl == null || photoUrl!.trim().isEmpty)) {
+    if ((initials == 'PA' ||
+            fullName == 'PolyClean Administrator' ||
+            fullName == 'PolyClean Admin') &&
+        (photoUrl == null || photoUrl!.trim().isEmpty)) {
       return CircleAvatar(
         radius: radius,
         backgroundColor: Colors.white,
